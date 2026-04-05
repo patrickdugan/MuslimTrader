@@ -1,0 +1,493 @@
+:root {
+  --bg: #120f10;
+  --panel: rgba(28, 21, 19, 0.76);
+  --panel-strong: rgba(32, 23, 20, 0.9);
+  --border: rgba(255, 224, 182, 0.18);
+  --text: #f8ecda;
+  --muted: #d0b896;
+  --accent: #d9a15b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  overflow: hidden;
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(219, 144, 74, 0.25), transparent 34%),
+    linear-gradient(180deg, #1a1f2b 0%, #7c4a31 45%, #120f10 100%);
+}
+
+button {
+  font: inherit;
+}
+
+.shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.scene,
+.vignette,
+.hud,
+.dialogue-modal {
+  position: absolute;
+  inset: 0;
+}
+
+.scene {
+  display: block;
+}
+
+.vignette {
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, transparent 45%, rgba(9, 7, 6, 0.45) 100%),
+    linear-gradient(180deg, rgba(5, 4, 4, 0.1) 0%, rgba(5, 4, 4, 0.34) 100%);
+}
+
+.dialogue-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(8, 6, 5, 0.6);
+  backdrop-filter: blur(10px);
+  z-index: 5;
+}
+
+.dialogue-modal.hidden {
+  display: none;
+}
+
+.dialogue-card {
+  width: min(760px, 100%);
+  max-height: min(82vh, 900px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  background: rgba(28, 21, 19, 0.95);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.34);
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: 360px minmax(340px, 1fr) 360px;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: 16px;
+  padding: 20px;
+  pointer-events: none;
+}
+
+.panel {
+  pointer-events: auto;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  backdrop-filter: blur(16px);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+}
+
+.hero {
+  grid-column: 1 / 3;
+}
+
+.hero h1,
+.section-heading h2,
+.quest-card h3,
+.court-head h3,
+.info-card h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 0.95;
+  max-width: 10ch;
+  margin-bottom: 10px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.summary {
+  max-width: 68ch;
+}
+
+.status {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metric {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 232, 197, 0.08);
+}
+
+.metric span,
+.scenario-card span,
+.quest-top span {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.metric strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.45rem;
+}
+
+.scenario-list,
+.currents-list,
+.court-list,
+.tariqa-list,
+.contact-list,
+.storyworld-list,
+.quest-list,
+.formation-list,
+.troop-list {
+  display: grid;
+  gap: 10px;
+}
+
+.scenario-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.scenario-card,
+.action-button {
+  border: 1px solid rgba(255, 232, 197, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  border-radius: 18px;
+  padding: 14px;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.scenario-card {
+  text-align: left;
+}
+
+.scenario-card strong,
+.scenario-card small {
+  display: block;
+}
+
+.scenario-card strong {
+  margin: 8px 0 6px;
+  font-size: 1.1rem;
+}
+
+.scenario-card.active,
+.scenario-card:hover,
+.action-button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 223, 166, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.currents-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.info-card,
+.court-card,
+.quest-card {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 232, 197, 0.1);
+  background: rgba(255, 255, 255, 0.035);
+  padding: 14px;
+}
+
+.card-top,
+.court-head,
+.quest-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tag,
+.quest-meta,
+.rep-value {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.phrase {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.rep-meter {
+  margin-top: 12px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.rep-meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(255, 209, 145, 0.7), var(--accent));
+}
+
+.court-head p,
+.info-card p,
+.quest-card p,
+.hero p,
+.controls p,
+.support-line {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.court-card {
+  display: grid;
+  gap: 10px;
+}
+
+.troop-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.formation-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 12px;
+}
+
+.storyworld-encounter {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.storyworld-posture {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.storyworld-epilogue {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.storyworld-settlements,
+.storyworld-resolutions,
+.storyworld-memory {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.storyworld-settlements li,
+.storyworld-resolutions li,
+.storyworld-memory li {
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #ecd8bc;
+}
+
+.storyworld-settlements li {
+  border-left: 3px solid rgba(145, 211, 172, 0.55);
+  border-radius: 0 12px 12px 0;
+}
+
+.storyworld-memory li {
+  border-left: 3px solid rgba(255, 223, 166, 0.5);
+  border-radius: 0 12px 12px 0;
+}
+
+.storyworld-resolutions li {
+  display: grid;
+  gap: 4px;
+  border-left: 3px solid rgba(123, 185, 220, 0.5);
+  border-radius: 0 12px 12px 0;
+}
+
+.storyworld-resolutions li strong {
+  font-size: 0.95rem;
+}
+
+.storyworld-resolutions li span {
+  color: rgba(236, 216, 188, 0.84);
+  font-size: 0.88rem;
+}
+
+.storyworld-resolutions li.secured {
+  border-left-color: rgba(145, 211, 172, 0.8);
+}
+
+.storyworld-resolutions li.ready-now {
+  border-left-color: rgba(229, 199, 104, 0.8);
+}
+
+.storyworld-resolutions li.foreclosed {
+  border-left-color: rgba(180, 108, 108, 0.75);
+}
+
+.dialogue-choices {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.troop-chip {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 232, 197, 0.08);
+}
+
+.troop-chip span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.troop-chip strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.2rem;
+}
+
+#encounterName {
+  margin: 0 0 8px;
+}
+
+#logList {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#logList li {
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 0 14px 14px 0;
+  color: #f0ddc4;
+}
+
+.action-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+
+.formation-button.active {
+  border-color: rgba(255, 223, 166, 0.45);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.reset-button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.controls {
+  grid-column: 3 / 4;
+  align-self: end;
+  background: var(--panel-strong);
+}
+
+.log {
+  overflow: auto;
+}
+
+@media (max-width: 1280px) {
+  .hud {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto auto auto;
+    overflow: auto;
+  }
+
+  .hero,
+  .controls {
+    grid-column: auto;
+  }
+
+  .currents-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 780px) {
+  body {
+    overflow: auto;
+  }
+
+  .hud {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+  }
+
+  .status,
+  .scenario-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .panel {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .status,
+  .scenario-list,
+  .currents-list,
+  .troop-summary,
+  .formation-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,530 @@
+{
+  "IFID": "SW-SANDS-OTTOMAN-0001",
+  "title": "Sands of Bay'ah: Ottoman Qadi and Tariqa",
+  "campaign_name": "Campaign of Bench, Lodge, and Barracks",
+  "graph_scope": "local_century_campaign",
+  "about_text": "A self-contained Ottoman campaign focused on qadi service, tariqa authority, janissary pressure, and the fragile bargain between legal order and spiritual prestige.",
+  "starting_encounter": "page_lodge_petition",
+  "characters": [
+    { "id": "char_player", "name": "The Rider" },
+    { "id": "char_qadi", "name": "Qadi Mehmed Efendi" },
+    { "id": "char_sufi", "name": "Shaykh Hasan al-Rumi" },
+    { "id": "char_vizir", "name": "Koca Ali Pasha" },
+    { "id": "char_agha", "name": "Murad Agha" }
+  ],
+  "spools": [
+    {
+      "id": "spool_qadi_lodge_state",
+      "spool_type": "General",
+      "spool_name": "Act I - The Bench, the Lodge, and the Barracks",
+      "creation_index": 0,
+      "starts_active": true,
+      "next_spool_id": "spool_imperial_settlement",
+      "encounters": [
+        "page_lodge_petition",
+        "page_janissary_pressure",
+        "page_vizir_audience",
+        "page_courtyard_protocol"
+      ]
+    },
+    {
+      "id": "spool_imperial_settlement",
+      "spool_type": "General",
+      "spool_name": "Act II - Imperial Settlement",
+      "creation_index": 1,
+      "starts_active": false,
+      "next_spool_id": "spool_provincial_balance",
+      "encounters": [
+        "page_court_edict",
+        "page_lodge_reform",
+        "page_sermon_dispute",
+        "page_imaret_ledger"
+      ]
+    },
+    {
+      "id": "spool_provincial_balance",
+      "spool_type": "General",
+      "spool_name": "Act III - Provincial Balance",
+      "creation_index": 2,
+      "starts_active": false,
+      "next_spool_id": "spool_imperial_confirmation",
+      "encounters": [
+        "page_timar_review",
+        "page_dervish_mediation",
+        "page_barracks_patent",
+        "page_provincial_fatwa"
+      ]
+    },
+    {
+      "id": "spool_imperial_confirmation",
+      "spool_type": "General",
+      "spool_name": "Act IV - Imperial Confirmation",
+      "creation_index": 3,
+      "starts_active": false,
+      "encounters": [
+        "page_imperial_confirmation"
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "page_lodge_petition",
+      "title": "Petition from the Lodge",
+      "present_characters": ["char_sufi", "char_qadi"],
+      "desirability_script": { "base": 8 },
+      "text_script": { "pointer_type": "String Constant", "value": "A tariqa lodge petitions for protection after barracks preachers accuse it of corrupt innovation." },
+      "options": [
+        {
+          "id": "opt_lodge_protect",
+          "text_script": { "pointer_type": "String Constant", "value": "Protect the lodge, but demand public discipline and lawful conduct in return." },
+          "reactions": [
+            {
+              "id": "opt_lodge_protect_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The lodge accepts the bargain. Your name grows among men who value both law and spiritual gravity." },
+              "consequence_id": "page_janissary_pressure",
+              "game_effects": { "piety": 2, "discipline": 2, "caliphFavor": 2, "storyFlagsAdd": ["ottoman_lodge_protected"], "reputations": { "sufi": 3, "ottoman_hanafi": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_lodge_joined",
+          "requirements": { "tariqaJoined": true },
+          "text_script": { "pointer_type": "String Constant", "value": "Speak as one who has already taken tariqa discipline seriously and promise to rein in excess from within." },
+          "reactions": [
+            {
+              "id": "opt_lodge_joined_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The lodge shaykh recognizes one of his own kind of discipline in you and trusts your mediation." },
+              "consequence_id": "page_janissary_pressure",
+              "game_effects": { "speech": 1, "piety": 3, "storyFlagsAdd": ["ottoman_lodge_joined"], "reputations": { "sufi": 4 }, "caliphFavor": 2 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_janissary_pressure",
+      "title": "Pressure from the Barracks",
+      "present_characters": ["char_agha", "char_sufi"],
+      "acceptability_script": { "storyFlagsAny": ["ottoman_lodge_protected", "ottoman_lodge_joined"] },
+      "desirability_script": { "base": 6 },
+      "text_script": { "pointer_type": "String Constant", "value": "Janissary patrons warn that softness toward lodges breeds weakness and disorder." },
+      "options": [
+        {
+          "id": "opt_barracks_compromise",
+          "text_script": { "pointer_type": "String Constant", "value": "Offer inspections and order, but refuse a purge." },
+          "reactions": [
+            {
+              "id": "opt_barracks_compromise_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The barracks do not love your answer, but they cannot call it lawless." },
+              "consequence_id": "page_vizir_audience",
+              "game_effects": { "speech": 2, "discipline": 1, "reputations": { "janissary": 2, "sufi": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_barracks_lodge_guarantee",
+          "requirements": { "storyFlagsAny": ["ottoman_lodge_protected", "ottoman_lodge_joined"] },
+          "text_script": { "pointer_type": "String Constant", "value": "Personally guarantee the lodge's discipline and stake your own standing on its obedience." },
+          "reactions": [
+            {
+              "id": "opt_barracks_lodge_guarantee_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The barracks accept your guarantee because you have now tied your own name to its enforcement." },
+              "consequence_id": "page_vizir_audience",
+              "game_effects": { "speech": 2, "discipline": 2, "storyFlagsAdd": ["ottoman_personal_guarantee"], "reputations": { "janissary": 2, "sufi": 2 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_vizir_audience",
+      "title": "Audience before the Vizir",
+      "present_characters": ["char_vizir", "char_qadi"],
+      "desirability_script": { "base": 7, "modifiers": [{ "requirements": { "patronRankOneOf": ["Emir's Man", "Vizir's Confidant"] }, "add": 2 }] },
+      "text_script": { "pointer_type": "String Constant", "value": "The vizir asks whether empire is better secured by barracks severity, legal steadiness, or spiritual legitimacy." },
+      "options": [
+        {
+          "id": "opt_vizir_balance",
+          "text_script": { "pointer_type": "String Constant", "value": "Argue that empire lasts only when law, force, and inward discipline correct one another." },
+          "reactions": [
+            {
+              "id": "opt_vizir_balance_r0",
+              "requirements": { "patronRankOneOf": ["Emir's Man", "Vizir's Confidant"] },
+              "text_script": { "pointer_type": "String Constant", "value": "The vizir sees in you not merely a captain, but a man who can hold together institutions that prefer to devour one another." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "piety": 2, "caliphFavor": 5, "emirFavor": 4, "renown": 3 }
+            },
+            {
+              "id": "opt_vizir_balance_r1",
+              "text_script": { "pointer_type": "String Constant", "value": "The vizir hears the truth of your argument, but not yet the rank needed to act on it fully." },
+              "consequence_id": null,
+              "game_effects": { "speech": 1, "discipline": 1, "caliphFavor": 2 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_courtyard_protocol",
+      "title": "Protocol in the Courtyard",
+      "present_characters": ["char_qadi", "char_sufi", "char_agha"],
+      "acceptability_script": { "completedEncountersAny": ["page_janissary_pressure", "page_vizir_audience"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["ottoman_lodge_protected"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["ottoman_personal_guarantee"] }, "add": 2 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "A public audience in the courtyard requires deciding whether lodge shaykhs, barracks officers, and court clerks enter by visibly balanced protocol or in an order that flatters one estate over the others." },
+      "options": [
+        {
+          "id": "opt_courtyard_protocol_balance",
+          "text_script": { "pointer_type": "String Constant", "value": "Balance the procession so none of the estates can claim public humiliation and all must acknowledge the court's choreography." },
+          "reactions": [
+            {
+              "id": "opt_courtyard_protocol_balance_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The procession feels artificial, which is why it works. Each estate sees a limit placed on the others." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "discipline": 1, "storyFlagsAdd": ["ottoman_protocol_balanced"], "reputations": { "ottoman_hanafi": 1, "sufi": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_courtyard_protocol_barracks",
+          "text_script": { "pointer_type": "String Constant", "value": "Give the barracks visible precedence and let the rest of the courtyard learn which estate arrives closest to sovereign force." },
+          "reactions": [
+            {
+              "id": "opt_courtyard_protocol_barracks_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "No one misses the message. The courtyard becomes more orderly at once, though less subtle about why." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "emirFavor": 2, "storyFlagsAdd": ["ottoman_protocol_barracks"], "reputations": { "janissary": 2, "sufi": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_court_edict",
+      "title": "Edict of Settlement",
+      "present_characters": ["char_vizir", "char_qadi", "char_sufi"],
+      "acceptability_script": { "caliphFavor": 22 },
+      "desirability_script": { "base": 5, "modifiers": [{ "requirements": { "storyFlagsAll": ["ottoman_personal_guarantee"] }, "add": 3 }] },
+      "text_script": { "pointer_type": "String Constant", "value": "An imperial clerk asks how the coming edict should frame the relation between lodges, courts, and barracks." },
+      "options": [
+        {
+          "id": "opt_court_edict",
+          "text_script": { "pointer_type": "String Constant", "value": "Write the edict so each power checks the others without openly shaming any of them." },
+          "reactions": [
+            {
+              "id": "opt_court_edict_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The edict reads like compromise, but everyone involved knows it carries your architecture inside it." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "caliphFavor": 4, "discipline": 1, "renown": 2, "storyFlagsAdd": ["ottoman_edict_architecture"] }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_lodge_reform",
+      "title": "Reform inside the Lodge",
+      "present_characters": ["char_sufi", "char_qadi"],
+      "acceptability_script": { "storyFlagsAny": ["ottoman_lodge_joined", "ottoman_lodge_protected"] },
+      "desirability_script": { "base": 4, "modifiers": [{ "requirements": { "tariqaJoined": true }, "add": 3 }] },
+      "text_script": { "pointer_type": "String Constant", "value": "The shaykh asks whether reform should come through quieter discipline, public teaching, or formal ties to the court." },
+      "options": [
+        {
+          "id": "opt_lodge_reform",
+          "text_script": { "pointer_type": "String Constant", "value": "Push for quieter discipline first, so the lodge grows harder to accuse without growing easier to fear." },
+          "reactions": [
+            {
+              "id": "opt_lodge_reform_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The lodge tightens its conduct and your spiritual authority begins looking politically usable." },
+              "consequence_id": null,
+              "game_effects": { "piety": 3, "discipline": 2, "storyFlagsAdd": ["ottoman_lodge_reformed"], "reputations": { "sufi": 2, "ottoman_hanafi": 1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_sermon_dispute",
+      "title": "Dispute over the Friday Sermon",
+      "present_characters": ["char_qadi", "char_agha", "char_sufi"],
+      "acceptability_script": { "storyFlagsAny": ["ottoman_lodge_protected", "ottoman_personal_guarantee"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["ottoman_personal_guarantee"] }, "add": 3 },
+          { "requirements": { "reputation": { "id": "janissary", "value": 7 } }, "add": 1 },
+          { "requirements": { "reputation": { "id": "sufi", "value": 9 } }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Murad Agha wants a sermon denouncing lodge excess. Qadi Mehmed Efendi insists the khutbah cannot become a barracks circular, while Shaykh Hasan watches for betrayal." },
+      "options": [
+        {
+          "id": "opt_sermon_dispute_balance",
+          "text_script": { "pointer_type": "String Constant", "value": "Write a sermon on adab, lawful obedience, and public restraint that rebukes excess without naming the lodge." },
+          "reactions": [
+            {
+              "id": "opt_sermon_dispute_balance_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Each faction hears enough of itself in the sermon to stand down for now." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "discipline": 1, "caliphFavor": 2, "storyFlagsAdd": ["ottoman_sermon_balanced"], "reputations": { "janissary": 1, "sufi": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_sermon_dispute_hardline",
+          "text_script": { "pointer_type": "String Constant", "value": "Let the sermon lean hard toward barracks order and make the lodge prove its innocence under public pressure." },
+          "reactions": [
+            {
+              "id": "opt_sermon_dispute_hardline_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The barracks nod in satisfaction. The lodge bows outwardly, but the balance between obedience and trust narrows." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "emirFavor": 2, "piety": -1, "storyFlagsAdd": ["ottoman_sermon_hardline"], "reputations": { "janissary": 2, "sufi": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_imaret_ledger",
+      "title": "Ledger of the Imaret Kitchens",
+      "present_characters": ["char_qadi", "char_vizir", "char_agha"],
+      "acceptability_script": { "completedEncountersAny": ["page_court_edict", "page_sermon_dispute"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["ottoman_sermon_balanced"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["ottoman_sermon_hardline"] }, "add": 1 },
+          { "requirements": { "storyFlagsAll": ["ottoman_personal_guarantee"] }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "The imaret kitchens are feeding more barracks clients than the endowment can justify on paper. The qadi wants clean ledgers. Murad Agha wants exemptions that do not read like theft." },
+      "options": [
+        {
+          "id": "opt_imaret_ledger_discipline",
+          "text_script": { "pointer_type": "String Constant", "value": "Discipline the ledger, cap the exemptions, and make the kitchens answer to the endowment they were founded to serve." },
+          "reactions": [
+            {
+              "id": "opt_imaret_ledger_discipline_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The books become less generous and more defensible. The court notices that you can tighten piety without making it theatrical." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "caliphFavor": 2, "wealth": 8, "storyFlagsAdd": ["ottoman_imaret_disciplined"], "reputations": { "ottoman_hanafi": 1, "sufi": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_imaret_ledger_exemption",
+          "text_script": { "pointer_type": "String Constant", "value": "Grant quiet exemptions to the barracks households and let the ledger learn how empire actually feeds itself." },
+          "reactions": [
+            {
+              "id": "opt_imaret_ledger_exemption_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The kitchens stay politically useful and legally untidy. Everyone involved understands that was the point." },
+              "consequence_id": null,
+              "game_effects": { "wealth": 10, "emirFavor": 3, "piety": -1, "storyFlagsAdd": ["ottoman_imaret_exempted"], "reputations": { "janissary": 2, "ottoman_hanafi": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_timar_review",
+      "title": "Review of the Timar Rolls",
+      "present_characters": ["char_qadi", "char_vizir"],
+      "acceptability_script": { "completedEncountersAny": ["page_court_edict", "page_lodge_reform"] },
+      "desirability_script": {
+        "base": 5,
+        "modifiers": [
+          { "requirements": { "discipline": 18 }, "add": 2 },
+          { "requirements": { "reputation": { "id": "ottoman_hanafi", "value": 10 } }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "A provincial timar review exposes mounted men drawing revenue for horses they no longer maintain." },
+      "options": [
+        {
+          "id": "opt_timar_review",
+          "text_script": { "pointer_type": "String Constant", "value": "Revoke the worst frauds, spare the salvageable households, and make the registers feared again." },
+          "reactions": [
+            {
+              "id": "opt_timar_review_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The rolls tighten, the frontier grumbles, and the court decides you can use law like a blade." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "caliphFavor": 4, "wealth": 14, "storyFlagsAdd": ["ottoman_timar_purged"], "reputations": { "ottoman_hanafi": 2, "janissary": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_timar_review_compact",
+          "text_script": { "pointer_type": "String Constant", "value": "Force a new compact instead of a purge: reduced claims, verified horses, and a written warning that one more offense ends the household." },
+          "reactions": [
+            {
+              "id": "opt_timar_review_compact_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The province stays quieter than it would under a purge, but everyone understands the rolls are now being watched with new seriousness." },
+              "consequence_id": null,
+              "game_effects": { "speech": 1, "emirFavor": 3, "wealth": 8, "storyFlagsAdd": ["ottoman_timar_compacted"], "reputations": { "janissary": 1, "ottoman_hanafi": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_dervish_mediation",
+      "title": "Mediation in the Dervish Lodge",
+      "present_characters": ["char_sufi", "char_qadi"],
+      "acceptability_script": { "storyFlagsAny": ["ottoman_lodge_joined", "ottoman_lodge_protected"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "tariqaJoined": true }, "add": 3 },
+          { "requirements": { "storyFlagsAll": ["ottoman_personal_guarantee"] }, "add": 2 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Two lodge circles quarrel over authority, and the qadi warns that if they cannot be reconciled the barracks will intervene for them." },
+      "options": [
+        {
+          "id": "opt_dervish_mediation",
+          "text_script": { "pointer_type": "String Constant", "value": "Settle the quarrel through adab, rank, and a written pledge of conduct before the qadi." },
+          "reactions": [
+            {
+              "id": "opt_dervish_mediation_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The lodge bends without breaking, and your inward authority starts carrying administrative weight." },
+              "consequence_id": null,
+              "game_effects": { "piety": 3, "speech": 2, "caliphFavor": 2, "storyFlagsAdd": ["ottoman_lodge_mediated"], "reputations": { "sufi": 3, "ottoman_hanafi": 1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_barracks_patent",
+      "title": "Patent from the Barracks",
+      "present_characters": ["char_agha", "char_vizir", "char_qadi"],
+      "acceptability_script": { "completedEncountersAny": ["page_timar_review", "page_dervish_mediation"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "reputation": { "id": "janissary", "value": 8 } }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["ottoman_personal_guarantee"] }, "add": 2 },
+          { "requirements": { "caliphFavor": 24 }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Murad Agha offers support for a new patent of authority over the province's mixed forces, but only if its wording protects barracks privilege as carefully as judicial order." },
+      "options": [
+        {
+          "id": "opt_barracks_patent_balance",
+          "text_script": { "pointer_type": "String Constant", "value": "Draft the patent so command, court, and barracks each gain a formal place and none can claim absolute precedence." },
+          "reactions": [
+            {
+              "id": "opt_barracks_patent_balance_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The patent passes because every institution can read itself into the text. That ambiguity is exactly what makes it durable." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "discipline": 2, "caliphFavor": 3, "storyFlagsAdd": ["ottoman_patent_balanced"], "reputations": { "janissary": 1, "ottoman_hanafi": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_barracks_patent_primacy",
+          "text_script": { "pointer_type": "String Constant", "value": "Write the patent around barracks primacy, giving the court legal language for a reality the soldiers already assume." },
+          "reactions": [
+            {
+              "id": "opt_barracks_patent_primacy_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The agha leaves satisfied. The patent is cleaner than balance, but only because one side no longer has to pretend." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 3, "emirFavor": 4, "storyFlagsAdd": ["ottoman_patent_barracks"], "reputations": { "janissary": 2, "sufi": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_provincial_fatwa",
+      "title": "Fatwa for the Province",
+      "present_characters": ["char_qadi", "char_sufi", "char_agha"],
+      "acceptability_script": { "completedEncountersAny": ["page_timar_review", "page_dervish_mediation", "page_barracks_patent"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["ottoman_lodge_mediated"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["ottoman_imaret_disciplined"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["ottoman_patent_barracks"] }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "A provincial mufti asks how the coming fatwa should frame obedience, lodge discipline, and barracks claims. Its language will outlive this month's maneuvering, which is exactly why every faction wants it bent." },
+      "options": [
+        {
+          "id": "opt_provincial_fatwa_align",
+          "text_script": { "pointer_type": "String Constant", "value": "Align the fatwa with balanced obedience: lawful barracks service, disciplined lodges, and court oversight that names none of them supreme." },
+          "reactions": [
+            {
+              "id": "opt_provincial_fatwa_align_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The fatwa calms the province because each estate can hear a limit placed on the others without feeling publicly defeated." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "piety": 1, "caliphFavor": 2, "storyFlagsAdd": ["ottoman_fatwa_aligned"], "reputations": { "ottoman_hanafi": 1, "sufi": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_provincial_fatwa_harden",
+          "text_script": { "pointer_type": "String Constant", "value": "Harden the fatwa toward barracks discipline and let the lodge learn that tolerated inward life still answers to imperial severity." },
+          "reactions": [
+            {
+              "id": "opt_provincial_fatwa_harden_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The language is sharp enough to travel quickly through the garrisons. It will keep order, though not without leaving a scar." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "emirFavor": 3, "piety": -1, "storyFlagsAdd": ["ottoman_fatwa_hardened"], "reputations": { "janissary": 2, "sufi": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_imperial_confirmation",
+      "title": "Imperial Confirmation",
+      "present_characters": ["char_vizir", "char_qadi", "char_sufi", "char_agha"],
+      "acceptability_script": { "completedEncountersAny": ["page_timar_review", "page_dervish_mediation", "page_barracks_patent", "page_provincial_fatwa"] },
+      "desirability_script": {
+        "base": 5,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["ottoman_edict_architecture", "ottoman_patent_balanced"] }, "add": 4 },
+          { "requirements": { "storyFlagsAll": ["ottoman_lodge_mediated", "ottoman_lodge_reformed"] }, "add": 3 },
+          { "requirements": { "storyFlagsAll": ["ottoman_patent_barracks", "ottoman_sermon_hardline"] }, "add": 3 },
+          { "requirements": { "storyFlagsAll": ["ottoman_fatwa_aligned", "ottoman_imaret_disciplined"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["ottoman_fatwa_hardened", "ottoman_patent_barracks"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["ottoman_timar_purged", "ottoman_sermon_balanced"] }, "add": 2 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Koca Ali Pasha asks whether your work has earned more than gratitude: whether the province can now be entrusted to a balance of court, lodge, and barracks built partly in your image." },
+      "options": [
+        {
+          "id": "opt_imperial_confirmation_balance",
+          "requirements": { "storyFlagsAll": ["ottoman_edict_architecture", "ottoman_patent_balanced"] },
+          "text_script": { "pointer_type": "String Constant", "value": "Accept confirmation as broker of institutions: law firm enough for the barracks, inward enough for the lodge, and legible enough for the court." },
+          "reactions": [
+            {
+              "id": "opt_imperial_confirmation_balance_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The confirmation arrives because you have made ambiguity governable. In empire, that is often the highest form of clarity." },
+              "consequence_id": null,
+              "game_effects": { "speech": 3, "discipline": 2, "caliphFavor": 5, "renown": 4, "storyFlagsAdd": ["ottoman_campaign_resolved", "ottoman_resolution_balance"] }
+            }
+          ]
+        },
+        {
+          "id": "opt_imperial_confirmation_reform",
+          "requirements": { "storyFlagsAll": ["ottoman_lodge_mediated", "ottoman_lodge_reformed"], "storyFlagsAny": ["ottoman_sermon_hardline", "ottoman_patent_barracks"] },
+          "text_script": { "pointer_type": "String Constant", "value": "Accept confirmation as guardian of a disciplined frontier piety, useful to empire because it has learned how to serve order." },
+          "reactions": [
+            {
+              "id": "opt_imperial_confirmation_reform_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Your spiritual authority is now officially usable, and therefore politically dangerous. The court confirms you anyway." },
+              "consequence_id": null,
+              "game_effects": { "piety": 3, "speech": 2, "caliphFavor": 4, "renown": 3, "storyFlagsAdd": ["ottoman_campaign_resolved", "ottoman_resolution_reform"] }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

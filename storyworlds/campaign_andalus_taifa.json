@@ -1,0 +1,509 @@
+{
+  "IFID": "SW-SANDS-ANDALUS-0001",
+  "title": "Sands of Bay'ah: Andalusian Taifa",
+  "campaign_name": "Campaign of the Glittering Taifa",
+  "graph_scope": "local_century_campaign",
+  "about_text": "A taifa campaign of poetry, mosque patronage, horse fairs, and fragile legitimacy in a court where elegance and cavalry both matter.",
+  "starting_encounter": "page_poet_competition",
+  "characters": [
+    { "id": "char_player", "name": "The Rider" },
+    { "id": "char_poet", "name": "Ibn Faraj al-Shair" },
+    { "id": "char_qadi", "name": "Qadi Abd al-Malik" },
+    { "id": "char_emir", "name": "Emir Yusuf al-Lakhmi" },
+    { "id": "char_steward", "name": "Zaynab bint Khaldun" }
+  ],
+  "spools": [
+    {
+      "id": "spool_taifa_glitter",
+      "spool_type": "General",
+      "spool_name": "Act I - Verse, Law, and Horseflesh",
+      "creation_index": 0,
+      "starts_active": true,
+      "next_spool_id": "spool_taifa_settlement",
+      "encounters": [
+        "page_poet_competition",
+        "page_mosque_patronage",
+        "page_emir_horse_review",
+        "page_stallion_gifts"
+      ]
+    },
+    {
+      "id": "spool_taifa_settlement",
+      "spool_type": "General",
+      "spool_name": "Act II - The City Learns Your Name",
+      "creation_index": 1,
+      "starts_active": false,
+      "next_spool_id": "spool_taifa_settlement_of_power",
+      "encounters": [
+        "page_market_festival",
+        "page_border_marriage",
+        "page_water_rights",
+        "page_suq_inspection"
+      ]
+    },
+    {
+      "id": "spool_taifa_settlement_of_power",
+      "spool_type": "General",
+      "spool_name": "Act III - The Settlement of Power",
+      "creation_index": 2,
+      "starts_active": false,
+      "next_spool_id": "spool_taifa_ascendancy",
+      "encounters": [
+        "page_city_charter",
+        "page_frontier_hostages",
+        "page_poet_embassy",
+        "page_mint_image"
+      ]
+    },
+    {
+      "id": "spool_taifa_ascendancy",
+      "spool_type": "General",
+      "spool_name": "Act IV - Ascendancy of the Taifa",
+      "creation_index": 3,
+      "starts_active": false,
+      "encounters": [
+        "page_taifa_suzerainty"
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "page_poet_competition",
+      "title": "Night of Qasidahs",
+      "present_characters": ["char_poet", "char_emir"],
+      "desirability_script": { "base": 8 },
+      "text_script": { "pointer_type": "String Constant", "value": "A poet's gathering turns political when rival courts begin using verse as a weapon." },
+      "options": [
+        {
+          "id": "opt_qasidah_restraint",
+          "text_script": { "pointer_type": "String Constant", "value": "Answer with elegance and restraint rather than public humiliation." },
+          "reactions": [
+            {
+              "id": "opt_qasidah_restraint_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The room shifts toward your patron because you sounded like a man who could rule after winning." },
+              "consequence_id": "page_mosque_patronage",
+              "game_effects": { "speech": 2, "renown": 2, "reputations": { "literati": 3 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_mosque_patronage",
+      "title": "Patronage at the Mosque Court",
+      "present_characters": ["char_qadi", "char_poet"],
+      "desirability_script": { "base": 6, "modifiers": [{ "requirements": { "speech": 20 }, "add": 2 }] },
+      "text_script": { "pointer_type": "String Constant", "value": "Competing patrons want their names attached to a mosque restoration that could calm or inflame urban rivalry." },
+      "options": [
+        {
+          "id": "opt_patronage_balance",
+          "text_script": { "pointer_type": "String Constant", "value": "Distribute honor carefully so no one patron can claim the whole pious spectacle." },
+          "reactions": [
+            {
+              "id": "opt_patronage_balance_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Urban tempers cool, and the qadi concludes that you understand prestige as a civic instrument." },
+              "consequence_id": "page_emir_horse_review",
+              "game_effects": { "piety": 2, "speech": 1, "reputations": { "maliki": 3 }, "emirFavor": 3 }
+            }
+          ]
+        },
+        {
+          "id": "opt_patronage_poets",
+          "requirements": { "speech": 20 },
+          "text_script": { "pointer_type": "String Constant", "value": "Stage the dedication as both civic patronage and a poetic triumph for your faction." },
+          "reactions": [
+            {
+              "id": "opt_patronage_poets_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "You turn pious patronage into political theater without letting it look cheap." },
+              "consequence_id": "page_emir_horse_review",
+              "game_effects": { "speech": 2, "renown": 2, "reputations": { "literati": 3, "maliki": 1 }, "emirFavor": 2 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_emir_horse_review",
+      "title": "The Emir's Horse Review",
+      "present_characters": ["char_emir"],
+      "desirability_script": { "base": 7 },
+      "text_script": { "pointer_type": "String Constant", "value": "At the cavalry review, the emir asks whether a ruler is better secured by beautiful ceremony or feared readiness." },
+      "options": [
+        {
+          "id": "opt_horse_review_both",
+          "text_script": { "pointer_type": "String Constant", "value": "Tell him that ceremony without force invites contempt, and force without ceremony invites isolation." },
+          "reactions": [
+            {
+              "id": "opt_horse_review_both_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The emir smiles. He has heard flatter men, but not many who made elegance sound strategically necessary." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "emirFavor": 5, "caliphFavor": 2, "renown": 3 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_stallion_gifts",
+      "title": "Gifts of the Maghribi Stallions",
+      "present_characters": ["char_emir", "char_poet", "char_steward"],
+      "acceptability_script": { "completedEncountersAny": ["page_mosque_patronage", "page_emir_horse_review"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "reputation": { "id": "literati", "value": 8 } }, "add": 2 },
+          { "requirements": { "reputation": { "id": "ghuzat", "value": 8 } }, "add": 2 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "A string of prized stallions arrives from the Maghrib. The emir can turn them into courtly honor or frontier obligation, and either choice will be remembered." },
+      "options": [
+        {
+          "id": "opt_stallion_gifts_courtly",
+          "text_script": { "pointer_type": "String Constant", "value": "Distribute the best horses through courtly gifts so poets, jurists, and notables all feel tied to the emir's elegance." },
+          "reactions": [
+            {
+              "id": "opt_stallion_gifts_courtly_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The court glitters, and prestige begins moving through favors as visibly as through force." },
+              "consequence_id": null,
+              "game_effects": { "speech": 1, "renown": 2, "storyFlagsAdd": ["andalus_stallions_courtly"], "reputations": { "literati": 2, "maliki": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_stallion_gifts_frontier",
+          "text_script": { "pointer_type": "String Constant", "value": "Send the stallions to the frontier captains and make the marches understand that the emir remembers who keeps rival banners far away." },
+          "reactions": [
+            {
+              "id": "opt_stallion_gifts_frontier_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The captains receive the message clearly: glory in the court still depends on men who can ride hard beyond it." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "emirFavor": 2, "storyFlagsAdd": ["andalus_stallions_frontier"], "reputations": { "ghuzat": 2, "literati": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_market_festival",
+      "title": "Festival in the Market Quarter",
+      "present_characters": ["char_poet", "char_steward"],
+      "acceptability_script": { "speech": 18 },
+      "desirability_script": { "base": 5, "modifiers": [{ "requirements": { "reputation": { "id": "literati", "value": 8 } }, "add": 2 }] },
+      "text_script": { "pointer_type": "String Constant", "value": "Merchants and poets want the next public festival to display unity rather than rivalry." },
+      "options": [
+        {
+          "id": "opt_market_festival",
+          "text_script": { "pointer_type": "String Constant", "value": "Stage it as a shared civic triumph instead of one household's boast." },
+          "reactions": [
+            {
+              "id": "opt_market_festival_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The market cheers a peace that still leaves room for prestige, and that is exactly why it works." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "wealth": 10, "storyFlagsAdd": ["andalus_festival_shared"], "reputations": { "literati": 2, "maliki": 1 }, "renown": 2 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_border_marriage",
+      "title": "Marriage on the Border",
+      "present_characters": ["char_emir", "char_qadi"],
+      "acceptability_script": { "emirFavor": 20 },
+      "desirability_script": { "base": 4, "modifiers": [{ "requirements": { "reputation": { "id": "ghuzat", "value": 10 } }, "add": 3 }] },
+      "text_script": { "pointer_type": "String Constant", "value": "A marriage alliance could steady a dangerous border, but only if the terms satisfy pride, piety, and military need." },
+      "options": [
+        {
+          "id": "opt_border_marriage",
+          "text_script": { "pointer_type": "String Constant", "value": "Write terms that turn a family alliance into a cavalry peace." },
+          "reactions": [
+            {
+              "id": "opt_border_marriage_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The alliance holds because every party sees both honor and hard advantage in it." },
+              "consequence_id": null,
+              "game_effects": { "speech": 1, "emirFavor": 4, "renown": 3, "storyFlagsAdd": ["andalus_border_marriage"], "reputations": { "ghuzat": 2 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_water_rights",
+      "title": "Dispute over the Water Channels",
+      "present_characters": ["char_qadi", "char_steward"],
+      "acceptability_script": { "speech": 18 },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "reputation": { "id": "maliki", "value": 9 } }, "add": 2 },
+          { "requirements": { "reputation": { "id": "literati", "value": 8 } }, "add": 1 },
+          { "requirements": { "emirFavor": 18 }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Zaynab bint Khaldun brings the qadi a dispute over irrigation rights between orchards tied to rival households. The wrong ruling could poison both olives and alliances." },
+      "options": [
+        {
+          "id": "opt_water_rights_balance",
+          "text_script": { "pointer_type": "String Constant", "value": "Measure the channels, split the repair cost, and make the settlement read like justice rather than patronage." },
+          "reactions": [
+            {
+              "id": "opt_water_rights_balance_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The ruling costs everyone something, which is why everyone accepts it." },
+              "consequence_id": null,
+              "game_effects": { "speech": 1, "piety": 2, "emirFavor": 2, "storyFlagsAdd": ["andalus_water_balanced"], "reputations": { "maliki": 2, "literati": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_water_rights_patron",
+          "text_script": { "pointer_type": "String Constant", "value": "Favor the stronger household, keep the channels open, and let the losers learn where real patronage lives." },
+          "reactions": [
+            {
+              "id": "opt_water_rights_patron_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The orchards keep flowing, but the city now reads the canals as another branch of household power." },
+              "consequence_id": null,
+              "game_effects": { "emirFavor": 3, "wealth": 6, "speech": 1, "storyFlagsAdd": ["andalus_water_patronized"], "reputations": { "maliki": -1, "literati": 1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_suq_inspection",
+      "title": "Inspection of the Suq Measures",
+      "present_characters": ["char_steward", "char_qadi", "char_emir"],
+      "acceptability_script": { "completedEncountersAny": ["page_market_festival", "page_water_rights"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["andalus_festival_shared"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["andalus_water_balanced"] }, "add": 2 },
+          { "requirements": { "wealth": 70 }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Zaynab bint Khaldun reports that the market weights have drifted in favor of a few protected brokers. The qadi wants corrected measures; the emir wants the quarter quiet by sunset." },
+      "options": [
+        {
+          "id": "opt_suq_inspection_measure",
+          "text_script": { "pointer_type": "String Constant", "value": "Recalibrate the scales publicly and let the merchants see that urban order still answers to measure, not mood." },
+          "reactions": [
+            {
+              "id": "opt_suq_inspection_measure_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The traders complain while watching the weights settle. By evening, the market trusts the city a little more than it did at noon." },
+              "consequence_id": null,
+              "game_effects": { "speech": 1, "wealth": 8, "piety": 1, "storyFlagsAdd": ["andalus_market_measured"], "reputations": { "maliki": 1, "literati": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_suq_inspection_patron",
+          "text_script": { "pointer_type": "String Constant", "value": "Leave the favored brokers their margin and make it clear that orderly loyalty is more valuable than equal measures." },
+          "reactions": [
+            {
+              "id": "opt_suq_inspection_patron_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The quarter calms fast because the right men were warned before the inspection began. Justice narrows, but patronage becomes easier to read." },
+              "consequence_id": null,
+              "game_effects": { "wealth": 10, "emirFavor": 3, "renown": 1, "storyFlagsAdd": ["andalus_market_patronized"], "reputations": { "ghuzat": 1, "literati": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_city_charter",
+      "title": "Charter of the Market City",
+      "present_characters": ["char_emir", "char_qadi", "char_steward"],
+      "acceptability_script": { "completedEncountersAny": ["page_market_festival", "page_border_marriage"] },
+      "desirability_script": {
+        "base": 5,
+        "modifiers": [
+          { "requirements": { "speech": 22 }, "add": 2 },
+          { "requirements": { "reputation": { "id": "maliki", "value": 10 } }, "add": 2 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Merchants, jurists, and court households want a charter that secures prestige without letting the city fracture into petty patronage wars." },
+      "options": [
+        {
+          "id": "opt_city_charter",
+          "text_script": { "pointer_type": "String Constant", "value": "Write a charter that gives every notable a piece of honor and none of them the whole city." },
+          "reactions": [
+            {
+              "id": "opt_city_charter_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The charter turns rivalry into etiquette. For now, that is close enough to peace." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "emirFavor": 4, "renown": 2, "storyFlagsAdd": ["andalus_city_chartered"], "reputations": { "maliki": 2, "literati": 2 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_city_charter_households",
+          "text_script": { "pointer_type": "String Constant", "value": "Write the charter around the strongest court households, keeping the markets stable by making patronage unmistakable." },
+          "reactions": [
+            {
+              "id": "opt_city_charter_households_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The city becomes easier to manage because everyone can see which doors matter most. They also learn that civic order has an address." },
+              "consequence_id": null,
+              "game_effects": { "wealth": 8, "emirFavor": 4, "renown": 1, "storyFlagsAdd": ["andalus_city_householdized"], "reputations": { "literati": -1, "ghuzat": 1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_frontier_hostages",
+      "title": "Hostages of the March",
+      "present_characters": ["char_emir", "char_poet"],
+      "acceptability_script": { "completedEncountersAll": ["page_emir_horse_review"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "reputation": { "id": "ghuzat", "value": 10 } }, "add": 2 },
+          { "requirements": { "emirFavor": 24 }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "A frontier clan offers hostages to secure peace, but mishandling the exchange could make the emir look weak rather than magnanimous." },
+      "options": [
+        {
+          "id": "opt_frontier_hostages_honor",
+          "text_script": { "pointer_type": "String Constant", "value": "Receive them with lavish honor so the bargain looks like noble confidence rather than fearful caution." },
+          "reactions": [
+            {
+              "id": "opt_frontier_hostages_honor_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The clan keeps the peace because dishonoring such treatment would now shame them more than it would help them." },
+              "consequence_id": null,
+              "game_effects": { "speech": 1, "emirFavor": 3, "renown": 3, "storyFlagsAdd": ["andalus_hostages_honored"], "reputations": { "ghuzat": 2, "literati": 1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_poet_embassy",
+      "title": "Embassy of Verse and Silk",
+      "present_characters": ["char_poet", "char_emir", "char_steward"],
+      "acceptability_script": { "completedEncountersAny": ["page_city_charter", "page_frontier_hostages"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "reputation": { "id": "literati", "value": 10 } }, "add": 3 },
+          { "requirements": { "speech": 22 }, "add": 2 },
+          { "requirements": { "emirFavor": 24 }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Ibn Faraj al-Shair proposes sending a poetic embassy draped in silk and cavalry polish to a rival court. Zaynab bint Khaldun warns that if elegance fails, it will still be remembered." },
+      "options": [
+        {
+          "id": "opt_poet_embassy",
+          "text_script": { "pointer_type": "String Constant", "value": "Send the embassy with rich gifts, measured verse, and a hard military subtext beneath the polish." },
+          "reactions": [
+            {
+              "id": "opt_poet_embassy_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The rival court answers in courtesy rather than insult. In al-Andalus, that counts as strategic ground won." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "wealth": -8, "renown": 3, "storyFlagsAdd": ["andalus_embassy_sent"], "reputations": { "literati": 2, "ghuzat": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_poet_embassy_threat",
+          "text_script": { "pointer_type": "String Constant", "value": "Strip the embassy down to trophies, cavalry display, and a short message that only force makes believable." },
+          "reactions": [
+            {
+              "id": "opt_poet_embassy_threat_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The rival court replies politely, but everyone understands the courtesy is being held in place by horses rather than verse." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "emirFavor": 3, "renown": 3, "storyFlagsAdd": ["andalus_embassy_martial"], "reputations": { "ghuzat": 2, "literati": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_mint_image",
+      "title": "Image of the New Mint",
+      "present_characters": ["char_emir", "char_poet", "char_qadi"],
+      "acceptability_script": { "completedEncountersAny": ["page_city_charter", "page_frontier_hostages", "page_poet_embassy"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["andalus_city_chartered"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["andalus_market_measured"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["andalus_embassy_martial"] }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "The emir asks what image and inscription the next mint issue should project. The coin can announce civic harmony, or it can tell every rival court that cavalry and household prestige now back the taifa's claims." },
+      "options": [
+        {
+          "id": "opt_mint_image_harmony",
+          "text_script": { "pointer_type": "String Constant", "value": "Mint the coin as a sign of lawful urban order, measured markets, and a court refined enough to govern by more than fear." },
+          "reactions": [
+            {
+              "id": "opt_mint_image_harmony_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The new issue travels through the markets like a small sermon on civic confidence. Prestige begins to look spendable." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "wealth": 10, "emirFavor": 2, "storyFlagsAdd": ["andalus_mint_harmonized"], "reputations": { "literati": 1, "maliki": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_mint_image_martial",
+          "text_script": { "pointer_type": "String Constant", "value": "Strike the coin as a sign of frontier primacy, letting every purse and pay chest carry the memory of cavalry-backed order." },
+          "reactions": [
+            {
+              "id": "opt_mint_image_martial_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The coin glitters with force. Even urban notables understand that the city's polish now rides behind armored men." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "renown": 2, "emirFavor": 3, "storyFlagsAdd": ["andalus_mint_martial"], "reputations": { "ghuzat": 2, "literati": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_taifa_suzerainty",
+      "title": "Claim of Taifa Suzerainty",
+      "present_characters": ["char_emir", "char_poet", "char_qadi", "char_steward"],
+      "acceptability_script": { "completedEncountersAny": ["page_city_charter", "page_frontier_hostages", "page_poet_embassy", "page_mint_image"] },
+      "desirability_script": {
+        "base": 5,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["andalus_city_chartered", "andalus_embassy_sent"] }, "add": 4 },
+          { "requirements": { "storyFlagsAll": ["andalus_border_marriage", "andalus_hostages_honored"] }, "add": 3 },
+          { "requirements": { "storyFlagsAll": ["andalus_city_householdized", "andalus_embassy_martial"] }, "add": 3 },
+          { "requirements": { "storyFlagsAll": ["andalus_mint_harmonized", "andalus_market_measured"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["andalus_mint_martial", "andalus_embassy_martial"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["andalus_festival_shared", "andalus_water_balanced"] }, "add": 2 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Emir Yusuf al-Lakhmi asks whether this taifa now has the polish, law, and frontier steadiness to claim primacy over its neighbors rather than merely survive among them." },
+      "options": [
+        {
+          "id": "opt_taifa_suzerainty_civic",
+          "requirements": { "storyFlagsAll": ["andalus_city_chartered", "andalus_embassy_sent"] },
+          "text_script": { "pointer_type": "String Constant", "value": "Claim leadership through civic brilliance: chartered order at home, elegant intimidation abroad, and cavalry ready behind both." },
+          "reactions": [
+            {
+              "id": "opt_taifa_suzerainty_civic_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Your patron's court begins to look like the center around which lesser courts must compose themselves. In al-Andalus, style has become strategy." },
+              "consequence_id": null,
+              "game_effects": { "speech": 3, "renown": 4, "emirFavor": 5, "caliphFavor": 2, "storyFlagsAdd": ["andalus_campaign_resolved", "andalus_resolution_civic"] }
+            }
+          ]
+        },
+        {
+          "id": "opt_taifa_suzerainty_frontier",
+          "requirements": { "storyFlagsAll": ["andalus_border_marriage", "andalus_hostages_honored"], "storyFlagsAny": ["andalus_embassy_martial", "andalus_water_patronized"] },
+          "text_script": { "pointer_type": "String Constant", "value": "Claim leadership through secured marches: bind the border, tame the clans, and let prestige follow stability." },
+          "reactions": [
+            {
+              "id": "opt_taifa_suzerainty_frontier_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The taifa rises because its marches are quieter than its rivals'. That kind of elegance is harder and more political than poetry admits." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "renown": 4, "emirFavor": 4, "speech": 1, "storyFlagsAdd": ["andalus_campaign_resolved", "andalus_resolution_frontier"] }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

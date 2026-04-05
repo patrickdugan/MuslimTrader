@@ -1,0 +1,165 @@
+{
+  "IFID": "SW-SANDS-INTERWEAVE-0001",
+  "title": "Sands of Bay'ah: The Interwoven Realms",
+  "about_text": "A metaplot for Sands of Bay'ah connecting frontier campaigns, court patronage, tariqa discipline, and legal-political legitimacy across multiple Islamic centuries. The player does not merely win battles; he learns how speech, inward discipline, and service reshape sovereignty.",
+  "css_theme": "dark",
+  "debug_mode": false,
+  "display_mode": "default",
+  "creation_time": 1775349600.0,
+  "modified_time": 1775349600.0,
+  "characters": [
+    {
+      "id": "char_player",
+      "name": "The Rider",
+      "bnumber_properties": {
+        "Legitimacy": 0,
+        "Speech": 0,
+        "Discipline": 0,
+        "Tassawuf": 0,
+        "Military_Prestige": 0,
+        "pLegitimacy": 0,
+        "pSpeech": 0,
+        "pDiscipline": 0,
+        "pTassawuf": 0,
+        "pMilitary_Prestige": 0
+      }
+    },
+    {
+      "id": "char_caliphal_order",
+      "name": "Caliphal Order",
+      "bnumber_properties": {
+        "Legitimacy": 0,
+        "Speech": 0,
+        "Discipline": 0,
+        "Tassawuf": 0,
+        "Military_Prestige": 0,
+        "pLegitimacy": 0,
+        "pSpeech": 0,
+        "pDiscipline": 0,
+        "pTassawuf": 0,
+        "pMilitary_Prestige": 0
+      }
+    },
+    {
+      "id": "char_emiral_frontier",
+      "name": "Emiral Frontier",
+      "bnumber_properties": {
+        "Legitimacy": 0,
+        "Speech": 0,
+        "Discipline": 0,
+        "Tassawuf": 0,
+        "Military_Prestige": 0,
+        "pLegitimacy": 0,
+        "pSpeech": 0,
+        "pDiscipline": 0,
+        "pTassawuf": 0,
+        "pMilitary_Prestige": 0
+      }
+    },
+    {
+      "id": "char_tariqa_network",
+      "name": "Tariqa Network",
+      "bnumber_properties": {
+        "Legitimacy": 0,
+        "Speech": 0,
+        "Discipline": 0,
+        "Tassawuf": 0,
+        "Military_Prestige": 0,
+        "pLegitimacy": 0,
+        "pSpeech": 0,
+        "pDiscipline": 0,
+        "pTassawuf": 0,
+        "pMilitary_Prestige": 0
+      }
+    }
+  ],
+  "authored_properties": [
+    { "id": "Legitimacy", "property_name": "Legitimacy", "property_type": "bounded number", "default_value": 0 },
+    { "id": "Speech", "property_name": "Speech", "property_type": "bounded number", "default_value": 0 },
+    { "id": "Discipline", "property_name": "Discipline", "property_type": "bounded number", "default_value": 0 },
+    { "id": "Tassawuf", "property_name": "Tassawuf", "property_type": "bounded number", "default_value": 0 },
+    { "id": "Military_Prestige", "property_name": "Military_Prestige", "property_type": "bounded number", "default_value": 0 },
+    { "id": "pLegitimacy", "property_name": "pLegitimacy", "property_type": "bounded number", "default_value": 0 },
+    { "id": "pSpeech", "property_name": "pSpeech", "property_type": "bounded number", "default_value": 0 },
+    { "id": "pDiscipline", "property_name": "pDiscipline", "property_type": "bounded number", "default_value": 0 },
+    { "id": "pTassawuf", "property_name": "pTassawuf", "property_type": "bounded number", "default_value": 0 },
+    { "id": "pMilitary_Prestige", "property_name": "pMilitary_Prestige", "property_type": "bounded number", "default_value": 0 }
+  ],
+  "spools": [
+    {
+      "id": "spool_legitimacy_arc",
+      "spool_type": "General",
+      "spool_name": "Arc I - Who Has the Right to Rule?",
+      "creation_index": 0,
+      "starts_active": true,
+      "encounters": [
+        "page_frontier_oath",
+        "page_qadi_service",
+        "page_vizir_test",
+        "page_emir_argument"
+      ]
+    },
+    {
+      "id": "spool_inner_work_arc",
+      "spool_type": "General",
+      "spool_name": "Arc II - Rule the Self Before the Realm",
+      "creation_index": 1,
+      "starts_active": true,
+      "encounters": [
+        "page_tariqa_entry",
+        "page_night_remembrance",
+        "page_public_debate",
+        "page_moral_authority"
+      ]
+    },
+    {
+      "id": "spool_campaign_branches",
+      "spool_type": "General",
+      "spool_name": "Arc III - Century Branches",
+      "creation_index": 2,
+      "starts_active": true,
+      "encounters": [
+        "page_rashidun_branch",
+        "page_abbasid_branch",
+        "page_andalus_branch",
+        "page_ottoman_branch"
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "page_frontier_oath",
+      "title": "The Frontier Oath",
+      "connected_spools": ["spool_legitimacy_arc"],
+      "prompt_script": { "pointer_type": "String Constant", "value": "A commander can earn an oath with fear, pay, justice, or sanctity. Which road begins your ascent?" },
+      "options": [
+        {
+          "id": "opt_frontier_oath_service",
+          "text_script": { "pointer_type": "String Constant", "value": "Bind yourself first through service and reliability." },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "opt_frontier_oath_service_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "You earn slow trust, but every office opened to you rests on proved usefulness." },
+              "consequence_id": "page_qadi_service"
+            }
+          ]
+        },
+        {
+          "id": "opt_frontier_oath_glory",
+          "text_script": { "pointer_type": "String Constant", "value": "Ride for glory first and let power chase your banners." },
+          "visibility_script": true,
+          "performability_script": true,
+          "reactions": [
+            {
+              "id": "opt_frontier_oath_glory_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Victory brings doors, but some courts still ask whether your soul knows restraint." },
+              "consequence_id": "page_public_debate"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

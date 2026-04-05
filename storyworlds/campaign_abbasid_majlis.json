@@ -1,0 +1,555 @@
+{
+  "IFID": "SW-SANDS-ABBASID-0001",
+  "title": "Sands of Bay'ah: Abbasid Majlis",
+  "campaign_name": "Campaign of the Diwan Ladder",
+  "graph_scope": "local_century_campaign",
+  "about_text": "A court campaign of paper, patronage, juristic rivalry, and sectarian pressure in which speech can matter as much as cavalry.",
+  "starting_encounter": "page_library_theft",
+  "characters": [
+    { "id": "char_player", "name": "The Rider" },
+    { "id": "char_faqih", "name": "Abu Sulayman al-Faqih" },
+    { "id": "char_qadi", "name": "Qadi Yahya ibn Khalaf" },
+    { "id": "char_vizir", "name": "Ja'far ibn Rashid" },
+    { "id": "char_copyist", "name": "Mariam al-Warraqa" }
+  ],
+  "spools": [
+    {
+      "id": "spool_majlis_climb",
+      "spool_type": "General",
+      "spool_name": "Act I - From Debate to Appointment",
+      "creation_index": 0,
+      "starts_active": true,
+      "next_spool_id": "spool_diwan_pressure",
+      "encounters": [
+        "page_library_theft",
+        "page_qadi_docket",
+        "page_vizir_commission",
+        "page_majlis_precedence"
+      ]
+    },
+    {
+      "id": "spool_diwan_pressure",
+      "spool_type": "General",
+      "spool_name": "Act II - Diwan Pressure",
+      "creation_index": 1,
+      "starts_active": false,
+      "next_spool_id": "spool_chancery_settlement",
+      "encounters": [
+        "page_translation_patronage",
+        "page_sectarian_petition",
+        "page_copyists_strike",
+        "page_waqf_endowment"
+      ]
+    },
+    {
+      "id": "spool_chancery_settlement",
+      "spool_type": "General",
+      "spool_name": "Act III - Chancery Settlement",
+      "creation_index": 2,
+      "starts_active": false,
+      "next_spool_id": "spool_palace_resolution",
+      "encounters": [
+        "page_doctrine_memorial",
+        "page_provincial_audit",
+        "page_succession_whispers",
+        "page_provincial_registers"
+      ]
+    },
+    {
+      "id": "spool_palace_resolution",
+      "spool_type": "General",
+      "spool_name": "Act IV - Palace Resolution",
+      "creation_index": 3,
+      "starts_active": false,
+      "encounters": [
+        "page_caliphal_consultation"
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "page_library_theft",
+      "title": "The Missing Commentary",
+      "present_characters": ["char_faqih", "char_copyist"],
+      "desirability_script": { "base": 8 },
+      "text_script": { "pointer_type": "String Constant", "value": "A prized legal commentary disappears before a majlis attended by rival schools. Whoever frames the story first will shape the court's mood." },
+      "options": [
+        {
+          "id": "opt_library_quiet",
+          "text_script": { "pointer_type": "String Constant", "value": "Quietly question copyists and binders before accusing any school." },
+          "reactions": [
+            {
+              "id": "opt_library_quiet_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "You return the commentary without public humiliation and several factions decide you may be useful." },
+              "consequence_id": "page_qadi_docket",
+              "game_effects": { "speech": 2, "wealth": 10, "caliphFavor": 3, "storyFlagsAdd": ["abbasid_quiet_recovery"], "reputations": { "shafii": 2, "hanafi": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_library_public",
+          "text_script": { "pointer_type": "String Constant", "value": "Use the theft to embarrass a rival circle in public debate." },
+          "reactions": [
+            {
+              "id": "opt_library_public_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Your performance is brilliant, but the room remembers the knife beneath the eloquence." },
+              "consequence_id": "page_vizir_commission",
+              "game_effects": { "speech": 3, "renown": 2, "storyFlagsAdd": ["abbasid_public_humiliation"], "reputations": { "shafii": 1, "jafari": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_qadi_docket",
+      "title": "The Qadi's Docket",
+      "present_characters": ["char_qadi"],
+      "acceptability_script": { "storyFlagsAny": ["abbasid_quiet_recovery", "abbasid_public_humiliation"] },
+      "desirability_script": { "base": 6, "modifiers": [{ "requirements": { "patronRankOneOf": ["Qadi's Advocate", "Emir's Man", "Vizir's Confidant"] }, "add": 2 }] },
+      "text_script": { "pointer_type": "String Constant", "value": "The qadi hands you a stack of disputes involving guilds, caravan dues, and accusations of favoritism." },
+      "options": [
+        {
+          "id": "opt_docket_balance",
+          "text_script": { "pointer_type": "String Constant", "value": "Balance the rulings so merchants grumble but still pay." },
+          "reactions": [
+            {
+              "id": "opt_docket_balance_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The city keeps moving, and the qadi marks you as someone who understands order without theater." },
+              "consequence_id": "page_vizir_commission",
+              "game_effects": { "discipline": 2, "wealth": 12, "emirFavor": 3, "reputations": { "hanafi": 3 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_docket_delegate",
+          "requirements": { "patronRankOneOf": ["Trusted Debater", "Qadi's Advocate", "Emir's Man", "Vizir's Confidant"], "storyFlagsAll": ["abbasid_quiet_recovery"] },
+          "text_script": { "pointer_type": "String Constant", "value": "Delegate the lesser complaints and reserve your judgment for the politically dangerous cases." },
+          "reactions": [
+            {
+              "id": "opt_docket_delegate_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "You act like a man already half inside office, and the court responds to that confidence." },
+              "consequence_id": "page_vizir_commission",
+              "game_effects": { "speech": 2, "wealth": 8, "caliphFavor": 3, "reputations": { "hanafi": 2, "shafii": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_docket_repair",
+          "requirements": { "storyFlagsAll": ["abbasid_public_humiliation"] },
+          "text_script": { "pointer_type": "String Constant", "value": "Use the docket to prove you can govern as well as perform." },
+          "reactions": [
+            {
+              "id": "opt_docket_repair_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The city sees that your brilliance can survive paperwork, and that repair work matters almost as much as spectacle." },
+              "consequence_id": "page_vizir_commission",
+              "game_effects": { "discipline": 2, "speech": 1, "emirFavor": 2, "reputations": { "hanafi": 2, "jafari": 1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_vizir_commission",
+      "title": "The Vizir's Commission",
+      "present_characters": ["char_vizir"],
+      "desirability_script": { "base": 7, "modifiers": [{ "requirements": { "speech": 22 }, "add": 2 }] },
+      "text_script": { "pointer_type": "String Constant", "value": "The vizir offers confidential work: carry letters between hostile men and return with a coalition, not a blood-feud." },
+      "options": [
+        {
+          "id": "opt_vizir_bridge",
+          "text_script": { "pointer_type": "String Constant", "value": "Position yourself as the bridge no faction wants, but all must use." },
+          "reactions": [
+            {
+              "id": "opt_vizir_bridge_r0",
+              "requirements": { "speech": 22 },
+              "text_script": { "pointer_type": "String Constant", "value": "You become useful to power itself, which is more dangerous and more profitable than mere fame." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "caliphFavor": 5, "emirFavor": 3, "renown": 4 }
+            },
+            {
+              "id": "opt_vizir_bridge_r1",
+              "text_script": { "pointer_type": "String Constant", "value": "The idea is sound, but the vizir hears strain in your delivery and keeps you at the edge of confidence." },
+              "consequence_id": null,
+              "game_effects": { "speech": 1, "caliphFavor": 2, "renown": 1 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_majlis_precedence",
+      "title": "Precedence in the Majlis",
+      "present_characters": ["char_vizir", "char_faqih", "char_qadi"],
+      "acceptability_script": { "completedEncountersAny": ["page_qadi_docket", "page_vizir_commission"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["abbasid_quiet_recovery"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["abbasid_public_humiliation"] }, "add": 2 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Before a major session, Ja'far ibn Rashid asks how jurists, notables, and clients should be seated. In Baghdad, chairs and cushions can wound reputations almost as quickly as decrees." },
+      "options": [
+        {
+          "id": "opt_majlis_precedence_balance",
+          "text_script": { "pointer_type": "String Constant", "value": "Balance precedence carefully so honor circulates without letting any one school feel publicly dismissed." },
+          "reactions": [
+            {
+              "id": "opt_majlis_precedence_balance_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The hall settles because everyone can still tell themselves they were respected." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "discipline": 1, "storyFlagsAdd": ["abbasid_majlis_balanced"], "reputations": { "hanafi": 1, "shafii": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_majlis_precedence_sharpen",
+          "text_script": { "pointer_type": "String Constant", "value": "Seat your allies where the room must notice them and let the neglected factions learn whose star is actually rising." },
+          "reactions": [
+            {
+              "id": "opt_majlis_precedence_sharpen_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The session begins already tilted. Your friends glow under the arrangement, and your rivals understand the message immediately." },
+              "consequence_id": null,
+              "game_effects": { "renown": 2, "emirFavor": 2, "storyFlagsAdd": ["abbasid_majlis_sharpened"], "reputations": { "shafii": 1, "jafari": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_translation_patronage",
+      "title": "Patronage of Translation",
+      "acceptability_script": { "caliphFavor": 20 },
+      "desirability_script": { "base": 5, "modifiers": [{ "requirements": { "storyFlagsAll": ["abbasid_quiet_recovery"] }, "add": 2 }] },
+      "text_script": { "pointer_type": "String Constant", "value": "A translation circle asks whether you will fund a controversial commentary that could win brilliance and enemies together." },
+      "options": [
+        {
+          "id": "opt_translation_patronage",
+          "text_script": { "pointer_type": "String Constant", "value": "Fund the work, but insist the preface honor both scholarship and civic peace." },
+          "reactions": [
+            {
+              "id": "opt_translation_patronage_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The work appears under your patronage and your name spreads among scholars who matter." },
+              "consequence_id": null,
+              "game_effects": { "wealth": -14, "speech": 2, "caliphFavor": 3, "storyFlagsAdd": ["abbasid_translation_funded"], "reputations": { "shafii": 2, "hanafi": 1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_sectarian_petition",
+      "title": "Petition of the Marginal School",
+      "present_characters": ["char_faqih", "char_qadi"],
+      "acceptability_script": { "storyFlagsAny": ["abbasid_public_humiliation", "abbasid_quiet_recovery"] },
+      "desirability_script": { "base": 4, "modifiers": [{ "requirements": { "reputation": { "id": "jafari", "value": 6 } }, "add": 3 }] },
+      "text_script": { "pointer_type": "String Constant", "value": "A smaller scholarly circle asks for protection from court ridicule and a fair hearing before the chancery." },
+      "options": [
+        {
+          "id": "opt_sectarian_petition",
+          "text_script": { "pointer_type": "String Constant", "value": "Offer them protection so long as their petition strengthens order instead of factional fire." },
+          "reactions": [
+            {
+              "id": "opt_sectarian_petition_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "You become known as someone who can host tension without feeding chaos." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "discipline": 1, "storyFlagsAdd": ["abbasid_petition_hosted"], "reputations": { "jafari": 3 }, "renown": 2 }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_copyists_strike",
+      "title": "Strike in the Copyists' Quarter",
+      "present_characters": ["char_copyist", "char_vizir"],
+      "acceptability_script": { "caliphFavor": 18 },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["abbasid_quiet_recovery"] }, "add": 2 },
+          { "requirements": { "reputation": { "id": "shafii", "value": 8 } }, "add": 2 },
+          { "requirements": { "wealth": 80 }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Mariam al-Warraqa leads copyists demanding better pay and cleaner contracts. Ja'far ibn Rashid wants production restored before the court notices the stoppage." },
+      "options": [
+        {
+          "id": "opt_copyists_strike_settle",
+          "text_script": { "pointer_type": "String Constant", "value": "Offer a measured raise, fix the contracts, and make the vizir look like the patron of order." },
+          "reactions": [
+            {
+              "id": "opt_copyists_strike_settle_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Pens return to parchment by afternoon, and the vizir notes that you can cool a labor quarrel without looking weak." },
+              "consequence_id": null,
+              "game_effects": { "wealth": -10, "speech": 2, "caliphFavor": 2, "storyFlagsAdd": ["abbasid_copyists_settled"], "reputations": { "shafii": 1, "hanafi": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_copyists_strike_break",
+          "text_script": { "pointer_type": "String Constant", "value": "Break the strike fast, hire replacements, and make the quarter remember who actually commands the flow of books." },
+          "reactions": [
+            {
+              "id": "opt_copyists_strike_break_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Production resumes under fear and resentment. The chancery gets its papers, but the quarter will not forget the lesson." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "wealth": 6, "emirFavor": 2, "storyFlagsAdd": ["abbasid_copyists_broken"], "reputations": { "shafii": -1, "hanafi": 1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_waqf_endowment",
+      "title": "Disposition of a Waqf Endowment",
+      "present_characters": ["char_faqih", "char_qadi", "char_vizir"],
+      "acceptability_script": { "completedEncountersAny": ["page_translation_patronage", "page_sectarian_petition", "page_copyists_strike"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["abbasid_quiet_recovery"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["abbasid_public_humiliation"] }, "add": 1 },
+          { "requirements": { "reputation": { "id": "hanafi", "value": 8 } }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "A deceased merchant leaves a valuable waqf endowment without clear distribution terms. The faqihs want legitimacy, the qadi wants defensible law, and the vizir wants the revenue to stop wandering." },
+      "options": [
+        {
+          "id": "opt_waqf_endowment_balance",
+          "text_script": { "pointer_type": "String Constant", "value": "Distribute the endowment across schools and poor relief so the court can look broad, lawful, and difficult to resent." },
+          "reactions": [
+            {
+              "id": "opt_waqf_endowment_balance_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The settlement pleases no faction perfectly, which is why it can be defended by all of them in public." },
+              "consequence_id": null,
+              "game_effects": { "speech": 1, "piety": 1, "caliphFavor": 2, "wealth": -8, "storyFlagsAdd": ["abbasid_waqf_balanced"], "reputations": { "hanafi": 1, "shafii": 1, "jafari": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_waqf_endowment_capture",
+          "text_script": { "pointer_type": "String Constant", "value": "Route the endowment through dependable court clients and let efficiency answer the jurists later." },
+          "reactions": [
+            {
+              "id": "opt_waqf_endowment_capture_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The papers close quickly and useful men get richer. The endowment now behaves like patronage with a legal mask." },
+              "consequence_id": null,
+              "game_effects": { "wealth": 12, "emirFavor": 3, "renown": 1, "storyFlagsAdd": ["abbasid_waqf_captured"], "reputations": { "hanafi": 1, "jafari": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_doctrine_memorial",
+      "title": "Memorial to the Chancery",
+      "present_characters": ["char_vizir", "char_faqih"],
+      "acceptability_script": { "completedEncountersAny": ["page_translation_patronage", "page_sectarian_petition"] },
+      "desirability_script": {
+        "base": 5,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["abbasid_quiet_recovery"] }, "add": 2 },
+          { "requirements": { "speech": 24 }, "add": 2 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Senior scribes ask you to draft a memorial on whether the court should reward brilliance, doctrinal caution, or public peace when choosing its favored scholars." },
+      "options": [
+        {
+          "id": "opt_doctrine_memorial_balance",
+          "text_script": { "pointer_type": "String Constant", "value": "Write for public peace first, but make the language flattering enough that every school can pretend it won." },
+          "reactions": [
+            {
+              "id": "opt_doctrine_memorial_balance_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The chancery adopts your language because it sounds principled while remaining politically useful." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "caliphFavor": 4, "storyFlagsAdd": ["abbasid_memorial_adopted"], "reputations": { "hanafi": 2, "shafii": 2 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_doctrine_memorial_brilliance",
+          "text_script": { "pointer_type": "String Constant", "value": "Write for brilliance and patronized excellence, letting the court reward the scholars who make the center look intellectually inevitable." },
+          "reactions": [
+            {
+              "id": "opt_doctrine_memorial_brilliance_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The memorial flatters the court's appetite for genius. It narrows the language of peace, but sharpens the glamour of patronage." },
+              "consequence_id": null,
+              "game_effects": { "speech": 3, "renown": 3, "caliphFavor": 2, "storyFlagsAdd": ["abbasid_brilliance_canonized"], "reputations": { "shafii": 2, "hanafi": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_provincial_audit",
+      "title": "Audit of a Provincial Purse",
+      "present_characters": ["char_vizir", "char_qadi"],
+      "acceptability_script": { "completedEncountersAll": ["page_vizir_commission"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "discipline": 18 }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["abbasid_public_humiliation"] }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "A provincial governor's accounts are visibly false, but exposing them too bluntly could snap a coalition the vizir still needs." },
+      "options": [
+        {
+          "id": "opt_provincial_audit_quiet",
+          "text_script": { "pointer_type": "String Constant", "value": "Force repayment quietly, leave the governor standing, and bind him tighter to the center." },
+          "reactions": [
+            {
+              "id": "opt_provincial_audit_quiet_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The treasury recovers, the governor survives, and the court learns you can hurt a man without wasting him." },
+              "consequence_id": null,
+              "game_effects": { "wealth": 18, "discipline": 2, "caliphFavor": 3, "renown": 2, "storyFlagsAdd": ["abbasid_governor_bound"] }
+            }
+          ]
+        },
+        {
+          "id": "opt_provincial_audit_public",
+          "requirements": { "speech": 24 },
+          "text_script": { "pointer_type": "String Constant", "value": "Expose the fraud in public and use the spectacle to make yourself look indispensable." },
+          "reactions": [
+            {
+              "id": "opt_provincial_audit_public_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The hall gasps, the governor folds, and your enemies remember exactly how sharp you can be." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "renown": 3, "emirFavor": 2, "storyFlagsAdd": ["abbasid_governor_humiliated"], "reputations": { "jafari": -1, "shafii": 1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_succession_whispers",
+      "title": "Whispers of Succession",
+      "present_characters": ["char_vizir", "char_faqih", "char_qadi"],
+      "acceptability_script": { "completedEncountersAny": ["page_doctrine_memorial", "page_provincial_audit"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["abbasid_memorial_adopted"] }, "add": 3 },
+          { "requirements": { "caliphFavor": 24 }, "add": 2 },
+          { "requirements": { "speech": 24 }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Ja'far ibn Rashid quietly asks which nephew, cousin, or governor should be encouraged to look patient rather than ambitious. Abu Sulayman al-Faqih warns that the wrong whisper can become doctrine by accident." },
+      "options": [
+        {
+          "id": "opt_succession_whispers_delay",
+          "text_script": { "pointer_type": "String Constant", "value": "Back no claimant openly. Spread language of patience and continuity until the chancery can move first." },
+          "reactions": [
+            {
+              "id": "opt_succession_whispers_delay_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The court cools. For one more season, ambition has to hide behind etiquette, and that buys the center time." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "caliphFavor": 3, "renown": 2, "storyFlagsAdd": ["abbasid_succession_delayed"], "reputations": { "hanafi": 1, "shafii": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_succession_whispers_signal",
+          "requirements": { "caliphFavor": 24 },
+          "text_script": { "pointer_type": "String Constant", "value": "Quietly signal one plausible claimant and make the court understand that patience now has a preferred shape." },
+          "reactions": [
+            {
+              "id": "opt_succession_whispers_signal_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The whispers do not stop. They begin to move in one direction, which is more dangerous and more useful." },
+              "consequence_id": null,
+              "game_effects": { "speech": 1, "emirFavor": 3, "renown": 3, "storyFlagsAdd": ["abbasid_claimant_signaled"], "reputations": { "hanafi": 1, "jafari": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_provincial_registers",
+      "title": "Harmonizing the Provincial Registers",
+      "present_characters": ["char_vizir", "char_qadi", "char_copyist"],
+      "acceptability_script": { "completedEncountersAny": ["page_doctrine_memorial", "page_provincial_audit", "page_succession_whispers"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["abbasid_governor_bound"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["abbasid_waqf_balanced"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["abbasid_governor_humiliated"] }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "The vizir's clerks discover that provincial tax and stipend registers no longer agree. The problem can be reconciled quietly into administrative order or sharpened into a weapon against enemies of the center." },
+      "options": [
+        {
+          "id": "opt_provincial_registers_harmonize",
+          "text_script": { "pointer_type": "String Constant", "value": "Harmonize the registers quietly and leave the provinces feeling watched rather than publicly shamed." },
+          "reactions": [
+            {
+              "id": "opt_provincial_registers_harmonize_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The books begin to agree, and with them the provinces learn that the center can correct without performing every correction." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "caliphFavor": 3, "speech": 1, "storyFlagsAdd": ["abbasid_register_harmonized"], "reputations": { "hanafi": 1, "shafii": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_provincial_registers_weaponize",
+          "text_script": { "pointer_type": "String Constant", "value": "Use the discrepancies selectively so hostile governors learn that paperwork itself can now become judgment." },
+          "reactions": [
+            {
+              "id": "opt_provincial_registers_weaponize_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The registers become a court weapon. Men who mocked clerks now study the margins more carefully than the decrees." },
+              "consequence_id": null,
+              "game_effects": { "speech": 1, "renown": 2, "emirFavor": 3, "storyFlagsAdd": ["abbasid_register_weaponized"], "reputations": { "jafari": -1, "hanafi": 1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_caliphal_consultation",
+      "title": "Consultation before the Caliph",
+      "present_characters": ["char_vizir", "char_faqih", "char_qadi"],
+      "acceptability_script": { "completedEncountersAny": ["page_doctrine_memorial", "page_provincial_audit", "page_succession_whispers", "page_provincial_registers"] },
+      "desirability_script": {
+        "base": 5,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["abbasid_memorial_adopted", "abbasid_succession_delayed"] }, "add": 4 },
+          { "requirements": { "storyFlagsAll": ["abbasid_brilliance_canonized", "abbasid_claimant_signaled"] }, "add": 3 },
+          { "requirements": { "storyFlagsAll": ["abbasid_register_harmonized", "abbasid_waqf_balanced"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["abbasid_governor_bound", "abbasid_copyists_settled"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["abbasid_register_weaponized", "abbasid_copyists_broken"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["abbasid_public_humiliation", "abbasid_governor_humiliated"] }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "The inner court asks for your counsel on how scholarship, administration, and succession should be balanced if the caliphal center is to remain feared, obeyed, and admired at once." },
+      "options": [
+        {
+          "id": "opt_caliphal_consultation_balance",
+          "requirements": { "storyFlagsAll": ["abbasid_memorial_adopted", "abbasid_succession_delayed"] },
+          "text_script": { "pointer_type": "String Constant", "value": "Argue for a disciplined center: patronize brilliance, bind governors quietly, and delay open succession struggle until etiquette can carry the weight." },
+          "reactions": [
+            {
+              "id": "opt_caliphal_consultation_balance_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Your counsel is accepted because it promises strength without spectacle. The palace begins treating you as part of its architecture, not merely one of its guests." },
+              "consequence_id": null,
+              "game_effects": { "speech": 3, "caliphFavor": 5, "renown": 4, "discipline": 1, "storyFlagsAdd": ["abbasid_campaign_resolved", "abbasid_resolution_balanced"] }
+            }
+          ]
+        },
+        {
+          "id": "opt_caliphal_consultation_sharp",
+          "requirements": { "storyFlagsAll": ["abbasid_public_humiliation", "abbasid_governor_humiliated"], "storyFlagsAny": ["abbasid_copyists_broken", "abbasid_claimant_signaled", "abbasid_brilliance_canonized"] },
+          "text_script": { "pointer_type": "String Constant", "value": "Advise the court to rule by selective spectacle: strike hard, make examples rarely, and let fear do the filing." },
+          "reactions": [
+            {
+              "id": "opt_caliphal_consultation_sharp_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The palace does not trust you completely, but it recognizes your usefulness when sharp lessons are needed." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "caliphFavor": 3, "renown": 3, "emirFavor": 2, "storyFlagsAdd": ["abbasid_campaign_resolved", "abbasid_resolution_sharp"] }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

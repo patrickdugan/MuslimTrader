@@ -1,0 +1,546 @@
+{
+  "IFID": "SW-SANDS-RASHIDUN-0001",
+  "title": "Sands of Bay'ah: Rashidun Frontier",
+  "campaign_name": "Campaign of the Frontier Oath",
+  "graph_scope": "local_century_campaign",
+  "about_text": "A frontier campaign about early legitimacy, clan arbitration, Qurra discipline, and the moral cost of building rule before institutions fully harden.",
+  "starting_encounter": "page_caravan_arbitration",
+  "characters": [
+    { "id": "char_player", "name": "The Rider" },
+    { "id": "char_qurra", "name": "Salim al-Qari" },
+    { "id": "char_emir", "name": "Amr ibn Safwan" },
+    { "id": "char_scribe", "name": "Layth al-Katib" }
+  ],
+  "spools": [
+    {
+      "id": "spool_frontier_legitimacy",
+      "spool_type": "General",
+      "spool_name": "Act I - The Frontier and the Oath",
+      "creation_index": 0,
+      "starts_active": true,
+      "next_spool_id": "spool_frontier_settlement",
+      "encounters": [
+        "page_caravan_arbitration",
+        "page_emir_pledge",
+        "page_spoils_division",
+        "page_frontier_well"
+      ]
+    },
+    {
+      "id": "spool_frontier_settlement",
+      "spool_type": "General",
+      "spool_name": "Act II - The Garrison and the Settlement",
+      "creation_index": 1,
+      "starts_active": false,
+      "next_spool_id": "spool_frontier_rule",
+      "encounters": [
+        "page_garrison_pay",
+        "page_qurra_oath",
+        "page_oasis_registry",
+        "page_stipend_rolls"
+      ]
+    },
+    {
+      "id": "spool_frontier_rule",
+      "spool_type": "General",
+      "spool_name": "Act III - The Rule of the March",
+      "creation_index": 2,
+      "starts_active": false,
+      "next_spool_id": "spool_frontier_investiture",
+      "encounters": [
+        "page_march_council",
+        "page_frontier_revolt",
+        "page_tribute_embassy",
+        "page_border_amnesty"
+      ]
+    },
+    {
+      "id": "spool_frontier_investiture",
+      "spool_type": "General",
+      "spool_name": "Act IV - Investiture of the March",
+      "creation_index": 3,
+      "starts_active": false,
+      "encounters": [
+        "page_investiture_of_the_march"
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "page_caravan_arbitration",
+      "title": "Arbitration at the Caravan Well",
+      "desirability_script": { "base": 8 },
+      "text_script": { "pointer_type": "String Constant", "value": "Two clans dispute compensation after a camel train is stripped near the frontier wells. The emir watches to see whether you prize speed, justice, or one faction's friendship." },
+      "options": [
+        {
+          "id": "opt_caravan_shura",
+          "text_script": { "pointer_type": "String Constant", "value": "Convene a shura and force both sides to speak before witnesses." },
+          "reactions": [
+            {
+              "id": "opt_caravan_shura_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Your patience cools the blood-feud. The emir notices that you can slow men down without looking weak." },
+              "consequence_id": "page_emir_pledge",
+              "game_effects": { "speech": 2, "discipline": 1, "emirFavor": 3, "storyFlagsAdd": ["rashidun_shura_path"], "reputations": { "medina": 2, "kufa": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_caravan_force",
+          "text_script": { "pointer_type": "String Constant", "value": "Impose a stern ruling immediately and threaten confiscation for any revenge raid." },
+          "reactions": [
+            {
+              "id": "opt_caravan_force_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The ruling holds, but murmurs spread that your hand is quicker than your listening." },
+              "consequence_id": "page_spoils_division",
+              "game_effects": { "discipline": 2, "emirFavor": 2, "piety": -1, "storyFlagsAdd": ["rashidun_force_path"], "reputations": { "kufa": 2 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_emir_pledge",
+      "title": "The Emir's Private Pledge",
+      "acceptability_script": { "storyFlagsAny": ["rashidun_shura_path", "rashidun_force_path"] },
+      "desirability_script": { "base": 6, "modifiers": [{ "requirements": { "storyFlagsAll": ["rashidun_shura_path"] }, "add": 2 }] },
+      "text_script": { "pointer_type": "String Constant", "value": "The emir offers deeper patronage if you will bind your rising name to his frontier command." },
+      "options": [
+        {
+          "id": "opt_pledge_service",
+          "text_script": { "pointer_type": "String Constant", "value": "Swear by service, but ask for fair dealing in spoils and punishment." },
+          "reactions": [
+            {
+              "id": "opt_pledge_service_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The emir laughs at your boldness, then agrees. You leave with a harder bargain and a cleaner conscience." },
+              "consequence_id": "page_spoils_division",
+              "game_effects": { "speech": 1, "piety": 2, "emirFavor": 4, "supportBid": 0 }
+            }
+          ]
+        },
+        {
+          "id": "opt_pledge_shura",
+          "requirements": { "speech": 18, "discipline": 14 },
+          "text_script": { "pointer_type": "String Constant", "value": "Pledge support only if the emir permits regular counsel and witnessed deliberation." },
+          "reactions": [
+            {
+              "id": "opt_pledge_shura_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Your demand is bold enough to sound dangerous, but principled enough that the emir accepts it." },
+              "consequence_id": "page_spoils_division",
+              "game_effects": { "speech": 2, "discipline": 1, "emirFavor": 5, "reputations": { "medina": 2, "kufa": 2 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_spoils_division",
+      "title": "Division of Spoils",
+      "acceptability_script": { "storyFlagsAny": ["rashidun_shura_path", "rashidun_force_path"] },
+      "desirability_script": { "base": 7 },
+      "text_script": { "pointer_type": "String Constant", "value": "After a successful ride, hungry veterans and ambitious cousins gather around the captured goods. Here your legitimacy becomes visible." },
+      "options": [
+        {
+          "id": "opt_spoils_qurra",
+          "requirements": { "storyFlagsAll": ["rashidun_shura_path"] },
+          "text_script": { "pointer_type": "String Constant", "value": "Take a modest share and let the Qurra witness your restraint." },
+          "reactions": [
+            {
+              "id": "opt_spoils_qurra_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Your restraint buys a deeper kind of loyalty than coin alone ever could." },
+              "consequence_id": null,
+              "game_effects": { "piety": 3, "speech": 1, "renown": 3, "reputations": { "qurra": 3 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_spoils_command",
+          "requirements": { "storyFlagsAll": ["rashidun_force_path"] },
+          "text_script": { "pointer_type": "String Constant", "value": "Take a visible commander's share and pay the hardest riders first." },
+          "reactions": [
+            {
+              "id": "opt_spoils_command_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The harder men cheer, though the more pious among them watch you with narrowed eyes." },
+              "consequence_id": null,
+              "game_effects": { "wealth": 16, "renown": 2, "reputations": { "kufa": 2, "qurra": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_frontier_well",
+      "title": "Precedence at the Frontier Well",
+      "present_characters": ["char_emir", "char_qurra", "char_scribe"],
+      "acceptability_script": { "completedEncountersAny": ["page_emir_pledge", "page_spoils_division"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["rashidun_shura_path"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["rashidun_force_path"] }, "add": 2 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "At a crowded frontier well, allied clans and hard riders argue over which mounts drink first. The emir treats it as a small test. The Qurra know that small tests usually become habits." },
+      "options": [
+        {
+          "id": "opt_frontier_well_share",
+          "text_script": { "pointer_type": "String Constant", "value": "Set a witnessed rotation and make even proud riders wait their turn under public order." },
+          "reactions": [
+            {
+              "id": "opt_frontier_well_share_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The waiting stings, but the clans leave knowing the frontier can be governed in full daylight." },
+              "consequence_id": null,
+              "game_effects": { "speech": 1, "discipline": 1, "piety": 1, "storyFlagsAdd": ["rashidun_well_shared"], "reputations": { "medina": 2, "qurra": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_frontier_well_reserve",
+          "text_script": { "pointer_type": "String Constant", "value": "Reserve first access to the hardest riders and let the frontier understand who actually carries danger for the rest." },
+          "reactions": [
+            {
+              "id": "opt_frontier_well_reserve_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The riders approve at once. The clans obey, though they now read justice through rank and force." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "renown": 1, "storyFlagsAdd": ["rashidun_well_reserved"], "reputations": { "kufa": 2, "medina": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_garrison_pay",
+      "title": "Pay at the Garrison",
+      "present_characters": ["char_emir", "char_scribe"],
+      "acceptability_script": { "storyFlagsAny": ["rashidun_shura_path", "rashidun_force_path"] },
+      "desirability_script": { "base": 5, "modifiers": [{ "requirements": { "wealth": 80 }, "add": 2 }] },
+      "text_script": { "pointer_type": "String Constant", "value": "A new garrison expects regular pay, but the treasury is thin and tribal loyalties remain fragile." },
+      "options": [
+        {
+          "id": "opt_garrison_pay_prompt",
+          "text_script": { "pointer_type": "String Constant", "value": "Cover the shortfall yourself and demand better records from the quartermasters." },
+          "reactions": [
+            {
+              "id": "opt_garrison_pay_prompt_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The garrison steadies. Men who expected chaos instead remember your order." },
+              "consequence_id": null,
+              "game_effects": { "wealth": -18, "discipline": 2, "emirFavor": 3, "storyFlagsAdd": ["rashidun_garrison_stabilized"] }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_qurra_oath",
+      "title": "Oath before the Qurra",
+      "present_characters": ["char_qurra"],
+      "acceptability_script": { "storyFlagsAll": ["rashidun_shura_path"] },
+      "desirability_script": { "base": 4, "modifiers": [{ "requirements": { "piety": 40 }, "add": 3 }] },
+      "text_script": { "pointer_type": "String Constant", "value": "The Qurra ask whether your restraint was merely political or the beginning of a more serious discipline." },
+      "options": [
+        {
+          "id": "opt_qurra_oath",
+          "text_script": { "pointer_type": "String Constant", "value": "Bind yourself to stricter witness, plainer living, and cleaner command." },
+          "reactions": [
+            {
+              "id": "opt_qurra_oath_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The oath deepens your authority among men who fear moral slippage more than enemy steel." },
+              "consequence_id": null,
+              "game_effects": { "piety": 3, "discipline": 2, "speech": 1, "storyFlagsAdd": ["rashidun_qurra_oath"], "reputations": { "qurra": 3 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_oasis_registry",
+      "title": "Register at the Oasis Storehouse",
+      "present_characters": ["char_emir", "char_scribe"],
+      "acceptability_script": { "storyFlagsAny": ["rashidun_shura_path", "rashidun_force_path"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["rashidun_garrison_stabilized"] }, "add": 3 },
+          { "requirements": { "reputation": { "id": "medina", "value": 10 } }, "add": 2 },
+          { "requirements": { "wealth": 60 }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Layth al-Katib uncovers mismatched grain tallies at the oasis storehouse. Amir Amr ibn Safwan wants quiet order; the camp wants quick pay." },
+      "options": [
+        {
+          "id": "opt_oasis_registry_reconcile",
+          "text_script": { "pointer_type": "String Constant", "value": "Audit the ledgers in public and reconcile the missing sacks before rumor turns it into theft." },
+          "reactions": [
+            {
+              "id": "opt_oasis_registry_reconcile_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The shortages prove smaller than feared, and public accounting makes the march feel governed instead of merely commanded." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "speech": 1, "emirFavor": 3, "storyFlagsAdd": ["rashidun_registry_reconciled"], "reputations": { "medina": 2, "kufa": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_oasis_registry_seize",
+          "text_script": { "pointer_type": "String Constant", "value": "Seize the stores at once, punish the keepers, and let the camp eat before the story can grow legs." },
+          "reactions": [
+            {
+              "id": "opt_oasis_registry_seize_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The camp quiets immediately, though men now understand that shortage and guilt will be answered by the same hard hand." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "wealth": 8, "emirFavor": 2, "piety": -1, "storyFlagsAdd": ["rashidun_registry_seized"], "reputations": { "kufa": 2, "medina": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_stipend_rolls",
+      "title": "Rolls of Stipend and Precedence",
+      "present_characters": ["char_emir", "char_scribe", "char_qurra"],
+      "acceptability_script": { "completedEncountersAny": ["page_garrison_pay", "page_oasis_registry"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["rashidun_garrison_stabilized"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["rashidun_registry_reconciled"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["rashidun_registry_seized"] }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Layth al-Katib lays out the new stipend rolls. Captains want precedence written to match what their swords already claim, while the Qurra insist that witnessed order matters more than loud entitlement." },
+      "options": [
+        {
+          "id": "opt_stipend_rolls_witness",
+          "text_script": { "pointer_type": "String Constant", "value": "Read the rolls aloud before witnesses and make precedence answer to record rather than noise." },
+          "reactions": [
+            {
+              "id": "opt_stipend_rolls_witness_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The grumbling does not vanish, but the garrison learns that even rank must now pass through public form." },
+              "consequence_id": null,
+              "game_effects": { "speech": 1, "discipline": 1, "emirFavor": 2, "storyFlagsAdd": ["rashidun_rolls_witnessed"], "reputations": { "medina": 2, "qurra": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_stipend_rolls_captains",
+          "text_script": { "pointer_type": "String Constant", "value": "Pay the hardest captains first and let the rest learn that frontier order begins with the men who can actually enforce it." },
+          "reactions": [
+            {
+              "id": "opt_stipend_rolls_captains_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The captains leave satisfied and louder than before. The camp is steadier tonight, though its idea of justice has narrowed." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "wealth": 4, "emirFavor": 3, "piety": -1, "storyFlagsAdd": ["rashidun_rolls_prioritized"], "reputations": { "kufa": 2, "qurra": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_march_council",
+      "title": "Council of the March",
+      "present_characters": ["char_emir", "char_qurra", "char_scribe"],
+      "acceptability_script": { "completedEncountersAny": ["page_garrison_pay", "page_qurra_oath"] },
+      "desirability_script": {
+        "base": 5,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["rashidun_shura_path"] }, "add": 3 },
+          { "requirements": { "speech": 20 }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "The tribal heads and garrison captains gather to decide whether the march will be governed by witness, stipends, or naked command." },
+      "options": [
+        {
+          "id": "opt_march_council_charter",
+          "text_script": { "pointer_type": "String Constant", "value": "Draft a frontier charter: levy clearly, judge publicly, and record promises before the clans." },
+          "reactions": [
+            {
+              "id": "opt_march_council_charter_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The council accepts rules because they now look like a shared instrument rather than the emir's whim alone." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "discipline": 1, "emirFavor": 4, "storyFlagsAdd": ["rashidun_charter_written", "rashidun_council_ascendant"], "reputations": { "medina": 3, "kufa": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_march_council_stipend",
+          "text_script": { "pointer_type": "String Constant", "value": "Fix stipend order and precedence openly, but leave the frontier unwritten enough that the emir can still bend it by need." },
+          "reactions": [
+            {
+              "id": "opt_march_council_stipend_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The captains accept a practical hierarchy of pay and precedence. Order improves, but it remains personal more than constitutional." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "wealth": -8, "emirFavor": 3, "storyFlagsAdd": ["rashidun_stipend_order"], "reputations": { "kufa": 2, "medina": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_frontier_revolt",
+      "title": "Smoke from the Rebellious Camp",
+      "present_characters": ["char_emir", "char_qurra"],
+      "acceptability_script": { "completedEncountersAll": ["page_spoils_division"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["rashidun_force_path"] }, "add": 3 },
+          { "requirements": { "storyFlagsAll": ["rashidun_charter_written"] }, "add": -1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "A hard-riding cluster of veterans refuses the latest levy and dares you to show whether your rule is persuasion, pay, or exemplary punishment." },
+      "options": [
+        {
+          "id": "opt_frontier_revolt_settle",
+          "requirements": { "speech": 20 },
+          "text_script": { "pointer_type": "String Constant", "value": "Ride into the camp with witnesses and settle the revolt before it hardens into precedent." },
+          "reactions": [
+            {
+              "id": "opt_frontier_revolt_settle_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "You turn a mutiny into a lesson in public order. Men leave grumbling, but they leave." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "renown": 3, "emirFavor": 3, "storyFlagsAdd": ["rashidun_revolt_settled"], "reputations": { "qurra": 1, "kufa": 2 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_frontier_revolt_break",
+          "text_script": { "pointer_type": "String Constant", "value": "Break the camp fast and make one disobedient captain the warning for the rest." },
+          "reactions": [
+            {
+              "id": "opt_frontier_revolt_break_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The revolt collapses at once. The march grows quieter, though some loyalties become thinner." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 3, "emirFavor": 4, "piety": -1, "storyFlagsAdd": ["rashidun_revolt_broken"], "reputations": { "kufa": 2, "qurra": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_tribute_embassy",
+      "title": "Embassy of the Tributary Clan",
+      "present_characters": ["char_emir", "char_scribe"],
+      "acceptability_script": { "completedEncountersAny": ["page_march_council", "page_frontier_revolt"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["rashidun_charter_written"] }, "add": 3 },
+          { "requirements": { "speech": 22 }, "add": 2 },
+          { "requirements": { "emirFavor": 28 }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "A tributary clan arrives under white cloth, asking that its payment be fixed by written schedule rather than yearly intimidation. Layth al-Katib sees an administrative opening; Amir Amr ibn Safwan sees a test of authority." },
+      "options": [
+        {
+          "id": "opt_tribute_embassy_schedule",
+          "text_script": { "pointer_type": "String Constant", "value": "Fix the tribute in writing, guarantee escorts, and make obedience look safer than rebellion." },
+          "reactions": [
+            {
+              "id": "opt_tribute_embassy_schedule_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The treaty holds because it now rewards predictability. Even your harder riders begin to see the uses of record and routine." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "wealth": 12, "emirFavor": 3, "storyFlagsAdd": ["rashidun_tribute_fixed"], "reputations": { "medina": 2, "kufa": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_tribute_embassy_hostages",
+          "text_script": { "pointer_type": "String Constant", "value": "Accept the tribute under hostages and mounted guarantee, so the clan learns the price of wavering before the schedule is even tested." },
+          "reactions": [
+            {
+              "id": "opt_tribute_embassy_hostages_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Payment becomes reliable because living sureties now stand between delay and excuse. The frontier reads the deal as stern but comprehensible." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "renown": 2, "emirFavor": 4, "storyFlagsAdd": ["rashidun_tribute_hostages"], "reputations": { "kufa": 2, "medina": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_border_amnesty",
+      "title": "Amnesty at the Border Fort",
+      "present_characters": ["char_emir", "char_qurra", "char_scribe"],
+      "acceptability_script": { "completedEncountersAny": ["page_march_council", "page_frontier_revolt", "page_tribute_embassy"] },
+      "desirability_script": {
+        "base": 4,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["rashidun_revolt_settled"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["rashidun_rolls_witnessed"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["rashidun_revolt_broken"] }, "add": 1 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "A cluster of lesser border captains asks whether old levy debts and minor disobedience can be wiped clean in exchange for a new oath. The emir prefers usefulness; the Qurra ask whether mercy can still structure authority." },
+      "options": [
+        {
+          "id": "opt_border_amnesty_sworn",
+          "text_script": { "pointer_type": "String Constant", "value": "Grant amnesty before witnesses and bind the captains to a fresh oath under record." },
+          "reactions": [
+            {
+              "id": "opt_border_amnesty_sworn_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The captains accept the shame of public recommitment because it leaves them a road back into order." },
+              "consequence_id": null,
+              "game_effects": { "speech": 2, "piety": 1, "emirFavor": 2, "storyFlagsAdd": ["rashidun_amnesty_sworn"], "reputations": { "medina": 2, "qurra": 1 } }
+            }
+          ]
+        },
+        {
+          "id": "opt_border_amnesty_denied",
+          "text_script": { "pointer_type": "String Constant", "value": "Deny amnesty and let the fort learn that late obedience does not erase earlier contempt." },
+          "reactions": [
+            {
+              "id": "opt_border_amnesty_denied_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "The captains submit, but only because they have measured how little softness remains in frontier rule." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 2, "renown": 2, "emirFavor": 3, "storyFlagsAdd": ["rashidun_amnesty_denied"], "reputations": { "kufa": 2, "qurra": -1 } }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "page_investiture_of_the_march",
+      "title": "Investiture of the March",
+      "present_characters": ["char_emir", "char_qurra", "char_scribe"],
+      "acceptability_script": { "completedEncountersAny": ["page_march_council", "page_frontier_revolt", "page_tribute_embassy", "page_border_amnesty"] },
+      "desirability_script": {
+        "base": 5,
+        "modifiers": [
+          { "requirements": { "storyFlagsAll": ["rashidun_charter_written", "rashidun_tribute_fixed"] }, "add": 4 },
+          { "requirements": { "storyFlagsAll": ["rashidun_amnesty_sworn", "rashidun_rolls_witnessed"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["rashidun_tribute_hostages", "rashidun_revolt_broken"] }, "add": 3 },
+          { "requirements": { "storyFlagsAll": ["rashidun_amnesty_denied", "rashidun_rolls_prioritized"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["rashidun_revolt_broken", "rashidun_force_path"] }, "add": 2 },
+          { "requirements": { "storyFlagsAll": ["rashidun_qurra_oath", "rashidun_revolt_settled"] }, "add": 3 }
+        ]
+      },
+      "text_script": { "pointer_type": "String Constant", "value": "Amr ibn Safwan gathers captains, reciters, and tribal deputies to decide what form your authority over the march will take now that rule has become more than raiding." },
+      "options": [
+        {
+          "id": "opt_investiture_charter",
+          "requirements": { "storyFlagsAll": ["rashidun_charter_written", "rashidun_tribute_fixed"] },
+          "text_script": { "pointer_type": "String Constant", "value": "Accept investiture as guardian of a written frontier order, binding levy, escort, and judgment to record." },
+          "reactions": [
+            {
+              "id": "opt_investiture_charter_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Your authority is ratified in ink, oath, and armed expectation. The march now has a shape that may outlive your horse." },
+              "consequence_id": null,
+              "game_effects": { "speech": 3, "discipline": 2, "renown": 4, "emirFavor": 4, "storyFlagsAdd": ["rashidun_campaign_resolved", "rashidun_resolution_charter"] }
+            }
+          ]
+        },
+        {
+          "id": "opt_investiture_sword",
+          "requirements": { "storyFlagsAll": ["rashidun_revolt_broken", "rashidun_force_path"], "storyFlagsAny": ["rashidun_registry_seized", "rashidun_tribute_hostages"] },
+          "text_script": { "pointer_type": "String Constant", "value": "Accept investiture as the emir's hard hand, keeper of order by fear, speed, and exemplary punishment." },
+          "reactions": [
+            {
+              "id": "opt_investiture_sword_r0",
+              "text_script": { "pointer_type": "String Constant", "value": "Men obey quickly because they have learned the cost of delay. The march is yours, though some hearts remain elsewhere." },
+              "consequence_id": null,
+              "game_effects": { "discipline": 3, "renown": 3, "emirFavor": 5, "piety": -1, "storyFlagsAdd": ["rashidun_campaign_resolved", "rashidun_resolution_sword"] }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
